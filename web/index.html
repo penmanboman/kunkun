@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="智链网络科技 (mir.wang) — 浙江台州硬件实验室与纯净装机生态：智链 Win11 PE 维护系统、坤坤驱动 PureDriver v1.0（零 WinRing0）、全跨代 CPU/主板透明行情检索与芯片级微焊维修。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mir.wang/">
+    <meta property="og:title" content="智链网络科技 · 智链PE × 坤坤驱动 PureDriver × 全跨代硬件行情中心">
+    <meta property="og:description" content="零流氓纯净装机工具链与全跨代硬件透明报价中心：智链 Win11 PE、坤坤驱动 PureDriver（零 WinRing0）、主板防呆兼容配单与芯片级维修。">
+    <meta property="og:image" content="https://mir.wang/assets/images/puredriver_home.png">
+    <title>智链网络科技 · 智链PE × 坤坤驱动 PureDriver × 全跨代硬件行情中心</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/theme.css?v=2.0.1">
+    <script defer src="assets/js/hardware-data.js"></script>
+    <script defer src="assets/js/data.js?v=2.0.1"></script>
+    <script defer src="assets/js/parser.js?v=2.0.1"></script>
+    <script defer src="assets/js/app.js?v=2.0.1"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="#top" class="brand-logo">
+                <div class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">智链网络科技</span>
+                    <span class="brand-sub">ZHILIAN HARDWARE LAB</span>
+                </div>
+            </a>
+
+            <button type="button" class="header-search-btn" id="headerSearchBtn" title="全局检索硬件行情、主板兼容与热键 (Ctrl+K)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span class="search-placeholder">检索 CPU / 主板 / 热键 (如 Ultra 270 / 9800X3D)</span>
+                <span class="kbd-hint">Ctrl K</span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="#pe-section">PE系统</a></li>
+                <li><a href="#os-section">纯净系统</a></li>
+                <li><a href="#puredriver-section">坤坤驱动</a></li>
+                <li><a href="#software-section">装机必备</a></li>
+                <li><a href="#hardware-section">硬件行情</a></li>
+                <li><a href="#service-section">芯片维修</a></li>
+                <li><a href="#cheatsheet-section">主板热键</a></li>
+                <li><a href="#store-section" class="nav-cta">预约到店</a></li>
+            </ul>
+
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="切换导航菜单">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+        <button type="button" class="btn btn-secondary btn-block" id="drawerSearchBtn">检索全跨代硬件行情与主板热键</button>
+        <a href="#pe-section" class="drawer-link">PE 维护系统下载</a>
+        <a href="#os-section" class="drawer-link">纯净封装系统库</a>
+        <a href="#puredriver-section" class="drawer-link">坤坤驱动 PureDriver v1.0</a>
+        <a href="#software-section" class="drawer-link">装机必备神器 v2.0</a>
+        <a href="#hardware-section" class="drawer-link">全跨代硬件行情与配机单</a>
+        <a href="#service-section" class="drawer-link">实体店芯片级微焊服务</a>
+        <a href="#cheatsheet-section" class="drawer-link">主板开机快捷键速查表</a>
+        <a href="#store-section" class="drawer-link">浙江·台州实体门店与在线工单</a>
+        <a href="tel:13666889707" class="drawer-link drawer-link-accent">极客支持热线：136 6688 9707</a>
+    </div>
+
+    <main id="top">
+        <section class="hero">
+            <div class="container">
+                <span class="hero-kicker">PURE SYSTEM &amp; CHIP-LEVEL HARDWARE ENGINEERING</span>
+                <h1>软硬一体 · 芯级品质<br>零流氓纯净装机与芯片级维修实验室</h1>
+                <p class="hero-lead">
+                    拒绝流氓锁页与暗箱捆绑。智链网络科技自研 <strong>智链 Win11 PE 维护系统</strong>、<strong>坤坤驱动 PureDriver（零 WinRing0）</strong> 与 <strong>一键装机必备工具</strong>，协同 <strong>浙江·台州线下实体店</strong> 主板显卡芯片级微焊工艺，提供透明全链路装机与维修底座。
+                </p>
+                <div class="hero-actions">
+                    <a href="#puredriver-section" class="btn btn-primary">获取 坤坤驱动 PureDriver v1.0</a>
+                    <a href="#hardware-section" class="btn btn-secondary">Intel 7代~Ultra 270 / AMD 跨代报价</a>
+                    <a href="#pe-section" class="btn btn-outline">下载 智链 Win11 PE</a>
+                </div>
+
+                <div class="lab-console">
+                    <div class="console-bar">
+                        <span>ZHILIAN_LAB // SYSTEM ARCHITECTURE SPEC</span>
+                        <span class="console-status">STATUS: PURE / NO BLOATWARE</span>
+                    </div>
+                    <div class="console-lines">
+                        <div><span class="console-key">[WINPE_24H2]</span> 原生 X 盘架构，内置 Intel VMD (11~Ultra) &amp; AMD RAID 驱动，零劫持脚本。</div>
+                        <div><span class="console-key">[PUREDRIVER]</span> 纯用户态 SMBIOS / DXGI / NVMe IOCTL 检测 + 微软 WHQL Catalog / 离线 .7z 双引擎，严禁 WinRing0。</div>
+                        <div><span class="console-key">[TAIZHOU_LAB]</span> 浙江·台州芯片级微焊台就绪 · 主板/显卡 BGA 重植与飞线 · 0.1mm 工业级校准。</div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="panel metric-card">
+                        <div class="metric-num">100%</div>
+                        <div class="metric-label">原厂纯净源 · 零锁页零推广</div>
+                    </div>
+                    <div class="panel metric-card">
+                        <div class="metric-num">0.1mm</div>
+                        <div class="metric-label">主板显卡芯片级微焊飞线工艺</div>
+                    </div>
+                    <div class="panel metric-card">
+                        <div class="metric-num">7代~270K+</div>
+                        <div class="metric-label">Intel / AMD 全跨代主板防呆检索</div>
+                    </div>
+                    <div class="panel metric-card">
+                        <div class="metric-num">0 依赖</div>
+                        <div class="metric-label">绿色免安装 · 兼顾离线与在线校验</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块 1：智链 PE 维护系统 -->
+        <section id="pe-section" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">PRO WINPE ENVIRONMENT</span>
+                    <h2 class="section-title">智链极客专属 PE 维护系统 v4.0</h2>
+                    <p class="section-desc">基于 Windows 11 24H2 核心打磨，彻底清除商业 PE 锁页暗桩，内置 Intel VMD 与 NVMe 驱动，开机直认全平台固态硬盘。</p>
+                </div>
+
+                <div class="split-grid">
+                    <div class="preview-frame">
+                        <img src="assets/images/pe_desktop.jpg" alt="智链 PE 实机桌面截图" width="1024" height="768" loading="lazy" decoding="async">
+                        <div class="preview-caption">QEMU 实机仿真闭环截图 · 1024x768 · 原生 X 盘零流氓环境</div>
+                    </div>
+                    <div class="feature-stack">
+                        <div class="panel feature-box">
+                            <h4>Intel VMD / NVMe 驱动原生注入</h4>
+                            <p>解决 11~14代及 Core Ultra 平台进 PE 找不到固态硬盘的痛点，免进 BIOS 切换模式直接认盘。</p>
+                        </div>
+                        <div class="panel feature-box">
+                            <h4>绝对纯净 · 零锁页 · 零暗桩</h4>
+                            <p>严守工程宪法，无任何主页劫持、静默推广安装包或后门驻留服务。</p>
+                        </div>
+                        <div class="panel feature-box">
+                            <h4>全套维保武器库内建</h4>
+                            <p>集成 DiskGenius、WinNTSetup 5.3、Victoria 5.37 坏道检测、NTPWEdit 与原生 Win32 远程协助（KunKunSupport.exe）。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards-3 mt-4">
+                    <div class="panel panel-highlight dl-card">
+                        <span class="badge-tag">主力旗舰 · 装机首选</span>
+                        <h3 class="dl-title">Win11 PE x64 旗舰装机版</h3>
+                        <div class="dl-meta"><span>948 MB</span><span>ISO 镜像</span><span>UEFI / Ventoy</span></div>
+                        <ul class="check-list">
+                            <li>Windows 11 24H2 高性能核心</li>
+                            <li>内置 Intel VMD (11~Ultra) 与 AMD RAID</li>
+                            <li>原生 Win32 远程协助免 .NET 依赖</li>
+                            <li>DiskGenius / WinNTSetup / CPU-Z</li>
+                        </ul>
+                        <a href="https://dl.mir.wang/01_KunKun_Win11_PE_x64.iso" download="01_KunKun_Win11_PE_x64.iso" data-r2-file="01_KunKun_Win11_PE_x64.iso" class="btn btn-primary btn-block">R2 极速下载 ISO (948MB)</a>
+                        <div class="alt-link-wrap"><button type="button" class="text-link" data-alt-download="01_KunKun_Win11_PE_x64.iso">网盘高速备用通道指引</button></div>
+                    </div>
+
+                    <div class="panel dl-card">
+                        <span class="badge-tag badge-ok">轻量快速 · 老机急救</span>
+                        <h3 class="dl-title">Win10 PE Mini 轻量维护版</h3>
+                        <div class="dl-meta"><span>398 MB</span><span>ISO 镜像</span><span>1GB 内存可启</span></div>
+                        <ul class="check-list">
+                            <li>基于 Win10 x64 精简稳定核心</li>
+                            <li>老旧笔记本与 4GB 低配台式机秒启动</li>
+                            <li>磁盘分区调整与 BCD 引导修复完备</li>
+                        </ul>
+                        <a href="https://dl.mir.wang/02_KunKun_Win10_PE_Mini.iso" download="02_KunKun_Win10_PE_Mini.iso" data-r2-file="02_KunKun_Win10_PE_Mini.iso" class="btn btn-secondary btn-block">R2 下载轻量版 ISO (398MB)</a>
+                        <div class="alt-link-wrap"><button type="button" class="text-link" data-alt-download="02_KunKun_Win10_PE_Mini.iso">网盘高速备用通道指引</button></div>
+                    </div>
+
+                    <div class="panel dl-card">
+                        <span class="badge-tag badge-warn">DOS 底层 · 工控怀旧</span>
+                        <h3 class="dl-title">MAXDOS 经典底层维护箱</h3>
+                        <div class="dl-meta"><span>11.3 MB</span><span>IMG 镜像</span><span>无系统开销</span></div>
+                        <ul class="check-list">
+                            <li>DOS 实模式直接运行，绕过系统障碍</li>
+                            <li>MHDD 磁盘底层坏道扫描与物理检测</li>
+                            <li>CMOS/BIOS 密码清除与工控机维护</li>
+                        </ul>
+                        <a href="https://dl.mir.wang/03_MAXDOS_%E7%BB%8F%E5%85%B8%E5%A4%9A%E5%8A%9F%E8%83%BD%E7%BB%B4%E6%8A%A4%E5%B7%A5%E5%85%B7%E7%AE%B1.img" download="03_MAXDOS_经典多功能维护工具箱.img" data-r2-file="03_MAXDOS_经典多功能维护工具箱.img" class="btn btn-secondary btn-block">R2 下载 MAXDOS (11.3MB)</a>
+                        <div class="alt-link-wrap"><button type="button" class="text-link" data-alt-download="03_MAXDOS_经典多功能维护工具箱.img">网盘高速备用通道指引</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块 2：纯净系统封装区 -->
+        <section id="os-section" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">OFFICIAL CLEAN OS REPOSITORY</span>
+                    <h2 class="section-title">智链纯净封装系统专区</h2>
+                    <p class="section-desc">微软官方原版母盘精炼封装，零锁页、零推广弹窗，预置运行库与 VMD 驱动，大型系统镜像统一通过网盘通道分发。</p>
+                </div>
+
+                <div class="cards-3">
+                    <div class="panel panel-highlight dl-card">
+                        <span class="badge-tag">现代硬件首选</span>
+                        <h3 class="dl-title">Windows 11 24H2 纯净旗舰版</h3>
+                        <div class="dl-meta"><span>6.2 GB</span><span>WIM/ESD</span><span>x64 原生</span></div>
+                        <ul class="check-list">
+                            <li>绕过 TPM 2.0、SecureBoot 与在线账号强绑</li>
+                            <li>内建 Intel 11~Ultra VMD 固态控制器驱动</li>
+                            <li>预装 VC++ 2005~2026 与 DirectX 9.0c 组件</li>
+                            <li>移除自带广告小组件与强制后台遥测</li>
+                        </ul>
+                        <button type="button" class="btn btn-primary btn-block" data-r2-file="Win11_24H2_Pro_Zhilian_Clean_v4.wim">网盘通道提取与指引</button>
+                    </div>
+
+                    <div class="panel dl-card">
+                        <span class="badge-tag badge-warn">稳定长青 · 生产力/电竞</span>
+                        <h3 class="dl-title">Windows 10 22H2 电竞办公版</h3>
+                        <div class="dl-meta"><span>5.1 GB</span><span>WIM/GHO</span><span>x64 优化</span></div>
+                        <ul class="check-list">
+                            <li>底层线程调度优化，游戏帧率平稳低延迟</li>
+                            <li>关闭强制更新重启与高占用 Defender</li>
+                            <li>开机纯净占用约 1.1GB，老台式机满血复活</li>
+                        </ul>
+                        <button type="button" class="btn btn-secondary btn-block" data-r2-file="Win10_22H2_Gaming_Zhilian_Clean_v3.wim">网盘通道提取与指引</button>
+                    </div>
+
+                    <div class="panel dl-card">
+                        <span class="badge-tag">老机复活 · 工控怀旧</span>
+                        <h3 class="dl-title">Windows 7 SP1 NVMe/USB3 兼容版</h3>
+                        <div class="dl-meta"><span>3.8 GB</span><span>ESD/WIM</span><span>x64/x86</span></div>
+                        <ul class="check-list">
+                            <li>注入 NVMe 固态协议补丁与原生 USB 3.0 驱动</li>
+                            <li>解决 100/200 系主板装 Win7 键鼠失灵难题</li>
+                            <li>适合老式工控机、财务报税与怀旧游戏</li>
+                        </ul>
+                        <button type="button" class="btn btn-secondary btn-block" data-r2-file="Win7_SP1_NVMe_USB3_Zhilian_v2.esd">网盘通道提取与指引</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块 3：坤坤驱动 PureDriver (严格保留 puredriver-size 与 puredriver-sha256 锚点) -->
+        <section id="puredriver-section" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">PUREDRIVER · ZERO AD &amp; ZERO WINRING0</span>
+                    <h2 class="section-title">智链 · 坤坤驱动 PureDriver v1.0</h2>
+                    <p class="section-desc">纯用户态硬件全检与微软 WHQL/离线驱动安装引擎，彻底拒绝流氓全家桶与高危 WinRing0 内核驱动。</p>
+                </div>
+
+                <div class="pipeline-bar">
+                    <a href="#pe-section" class="panel step-card">
+                        <div class="step-num">STEP 01 · 底层启动</div>
+                        <div class="step-name">智链 PE 分区部署</div>
+                        <div class="step-desc">VMD / NVMe 秒认盘</div>
+                    </a>
+                    <a href="#os-section" class="panel step-card">
+                        <div class="step-num">STEP 02 · 纯净系统</div>
+                        <div class="step-name">部署原版系统底座</div>
+                        <div class="step-desc">Win11 24H2 / Win10 / Win7</div>
+                    </a>
+                    <div class="panel panel-highlight step-card">
+                        <div class="step-num">STEP 03 · 当前核心引擎</div>
+                        <div class="step-name">PureDriver 驱动与验机</div>
+                        <div class="step-desc">WHQL 补驱动 + 图吧级验机单</div>
+                    </div>
+                    <a href="#software-section" class="panel step-card">
+                        <div class="step-num">STEP 04 · 软件收尾</div>
+                        <div class="step-name">装机神器一键部署</div>
+                        <div class="step-desc">防爆 C 盘自定义路径</div>
+                    </a>
+                </div>
+
+                <div class="split-grid">
+                    <div>
+                        <p class="hero-lead">
+                            覆盖 <strong>Windows 7 SP1 ~ Windows 11 (x64)</strong>：纯用户态读取 SMBIOS / DXGI / NVMe IOCTL 温度损耗与显存拆分；联网直连 Microsoft Update Catalog (WHQL) + WUA 按 HWID 精准匹配最新官方驱动，断网投入 <code>packs/</code> 离线包毫秒索引安装并支持 Extension INF 事务级回滚与无强制安全清理。
+                        </p>
+                        <div class="spec-chips">
+                            <span class="spec-chip">零广告 / 零驻留 / 严禁 WinRing0</span>
+                            <span class="spec-chip">NVMe 温度/通电/损耗直读</span>
+                            <span class="spec-chip">WHQL 目录 + .7z 离线包</span>
+                            <span class="spec-chip">DriverStore 安全清理（禁 /force）</span>
+                        </div>
+
+                        <div class="panel-inset checksum-box">
+                            <div>发布包大小：<strong class="tabular-nums"><span id="puredriver-size">1.22 MB (1,283,254 bytes)</span></strong> · 绿色便携解压即用（内置独立 7za.exe）</div>
+                            <div>SHA-256 校验：<code id="puredriver-sha256" class="checksum-code">9264953E9158EB6110D6DCA99509D1A8DA0A3F6BAC3EB06C3526E2988EF20773</code></div>
+                            <div class="checksum-actions">
+                                <button type="button" class="text-link" id="copyPureDriverShaBtn">复制 SHA-256 指纹与 PowerShell 校验命令</button>
+                                <a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="text-link">查看官方 SHA256SUMS.txt</a>
+                                <button type="button" class="text-link" data-alt-download="PureDriver_v1.0_x64.zip">网盘分流 / 离线驱动整合包指引</button>
+                            </div>
+                        </div>
+
+                        <div class="hero-actions">
+                            <a href="https://dl.mir.wang/PureDriver_v1.0_x64.zip" download="PureDriver_v1.0_x64.zip" data-r2-file="PureDriver_v1.0_x64.zip" class="btn btn-primary">立即下载 PureDriver_v1.0_x64.zip</a>
+                            <a href="#parser-section" class="btn btn-secondary">粘贴验机单自动估价/脱敏</a>
+                        </div>
+                    </div>
+
+                    <div class="preview-frame">
+                        <img src="assets/images/puredriver_home.png" alt="智链科技坤坤驱动 PureDriver 主界面" width="1104" height="691" loading="lazy" decoding="async">
+                        <div class="preview-caption">C Native 启动器 + .NET Framework 4.6.2 x64 · 跨 Win7~Win11 免环境运行</div>
+                    </div>
+                </div>
+
+                <!-- 浏览器本地 SHA-256 安全校验器 (<= 100MB 限制保护) -->
+                <div class="panel verifier-panel" id="verifier-section">
+                    <div class="verifier-header">
+                        <div>
+                            <h4>浏览器本地 SHA-256 指纹校验器（零上传纯本地计算）</h4>
+                            <div class="sku-sub">支持校验 &lt;= 100 MB 的工具包（如 PureDriver_v1.0_x64.zip / 坤坤软件.exe）；超过 100 MB 的 ISO/WIM 镜像请使用 PowerShell Get-FileHash 或对照 <a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="text-link">/SHA256SUMS.txt</a></div>
+                        </div>
+                    </div>
+                    <div class="verifier-controls">
+                        <select id="shaExpectedSelect" class="form-select" aria-label="选择校验目标官方指纹">
+                            <option value="puredriver">PureDriver_v1.0_x64.zip（自动读取页面最新官方锚点）</option>
+                            <option value="6A2590C26C7DA71A0C9D7BAF1316390043A0776D0A0E7EFBC8E9944312C5E12A">坤坤软件.exe（装机必备神器）</option>
+                            <option value="6E2B65DC10AEA417D9B10BFEF05D43508C796D168A260A2FF65D72CD1FD3980F">KunKunSupport.exe（远程协助）</option>
+                            <option value="">仅计算本地文件 SHA-256（不自动比对）</option>
+                        </select>
+                        <input type="file" id="shaFileInput" class="form-input" aria-label="选择需要校验的本地文件">
+                        <button type="button" class="btn btn-primary" id="shaRunBtn">开始本地校验</button>
+                    </div>
+                    <div id="shaVerifyResult" class="panel-inset verifier-result hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块 4：装机必备神器 -->
+        <section id="software-section" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">OFFICIAL SILENT DEPLOYER</span>
+                    <h2 class="section-title">智链装机必备 · 一键静默部署神器 v2.0</h2>
+                    <p class="section-desc">单文件绿色免安装，内置 WinRAR 7.13 离线包与 10 款官方纯净软件源，自带防爆 C 盘路径控制。</p>
+                </div>
+
+                <div class="split-grid">
+                    <div>
+                        <p class="hero-lead">解决重装后到处搜官网下载、误点钓鱼弹窗及 C 盘空间被软件撑爆的问题，支持一键指定 D/E 盘目录并采用官方原版静默参数顺序安装。</p>
+                        <div class="spec-chips">
+                            <span class="spec-chip">WinRAR 7.13 离线内置</span>
+                            <span class="spec-chip">微信 PC 官方版</span>
+                            <span class="spec-chip">QQ NT 新架构</span>
+                            <span class="spec-chip">Chrome 64位</span>
+                            <span class="spec-chip">WPS Office 个人版</span>
+                            <span class="spec-chip">网易云 / QQ音乐 / 汽水音乐</span>
+                            <span class="spec-chip">PotPlayer 64位</span>
+                            <span class="spec-chip">迅雷纯净官方版</span>
+                        </div>
+                        <div class="hero-actions">
+                            <a href="https://dl.mir.wang/%E5%9D%A4%E5%9D%A4%E8%BD%AF%E4%BB%B6.exe" download="坤坤软件.exe" data-r2-file="坤坤软件.exe" class="btn btn-primary">下载 坤坤软件.exe (3.88MB)</a>
+                            <button type="button" class="btn btn-secondary" data-alt-download="坤坤软件.exe">网盘备用通道指引</button>
+                        </div>
+                    </div>
+
+                    <div class="preview-frame">
+                        <img src="assets/images/software_step1.png" alt="智链装机必备神器界面截图" width="820" height="640" loading="lazy" decoding="async">
+                        <div class="preview-caption">C# 纯原生 WinForms 编译 · 单文件绿色便携</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块 5：全跨代硬件行情、防呆联动、配置单 & 验机单解析中心 -->
+        <section id="hardware-section" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">CROSS-GENERATION HARDWARE PRICING &amp; BUILDER</span>
+                    <h2 class="section-title">全跨代硬件行情检索 · 兼容防呆配单与验机中心</h2>
+                    <p class="section-desc">横跨 Intel 7代~Core Ultra 7 270K Plus 与 AMD AM4/AM5 全代际，按代际与定位严格排序；支持 CPU 一键过滤合规主板、站内算总价与一键联系客服锁定实盘底价。</p>
+                </div>
+
+                <div class="hw-tabs">
+                    <button type="button" class="hw-tab-btn active" data-hw-tab="tab-pricing">全跨代行情与配机单</button>
+                    <button type="button" class="hw-tab-btn" data-hw-tab="tab-calculator">整机残值估算与 PureDriver 验机单</button>
+                    <button type="button" class="hw-tab-btn" data-hw-tab="tab-compatibility">系统与 PE 避坑诊断</button>
+                </div>
+
+                <!-- Tab 1: 全跨代行情库 + 分页限流渲染 + 配机单 -->
+                <div id="tab-pricing" class="hw-tab-pane active">
+                    <div class="panel catalog-toolbar">
+                        <div class="toolbar-top">
+                            <div class="search-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" id="hwSearchInput" class="form-input form-input-search" placeholder="输入型号/插槽/DDR 过滤，例如：8700K、14600KF、270K、9800X3D、B850、DDR5...">
+                            </div>
+                            <div class="filter-pills">
+                                <button type="button" class="filter-pill active" data-hw-cat="all">全部平台</button>
+                                <button type="button" class="filter-pill" data-hw-cat="intel-cpu">Intel CPU (7代~Ultra)</button>
+                                <button type="button" class="filter-pill" data-hw-cat="amd-cpu">AMD CPU (AM4/AM5)</button>
+                                <button type="button" class="filter-pill" data-hw-cat="mb">主板芯片组</button>
+                                <button type="button" class="filter-pill" data-hw-cat="gpu">独立显卡</button>
+                                <button type="button" class="filter-pill" data-hw-cat="ram-ssd">内存与固态</button>
+                            </div>
+                        </div>
+
+                        <div id="genFilterPills" class="filter-pills hidden"></div>
+
+                        <div id="compatFilterBanner" class="compat-banner hidden">
+                            <span id="compatBannerText"></span>
+                            <button type="button" class="btn btn-secondary btn-sm" id="clearCompatBtn">重置兼容筛选</button>
+                        </div>
+
+                        <div class="catalog-meta-row">
+                            <span id="catalogUpdatedAt" class="mono"></span>
+                            <span id="catalogDisclaimer"></span>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table" id="hwPriceTable">
+                            <thead>
+                                <tr>
+                                    <th>型号与代际/插槽</th>
+                                    <th>核心规格参数</th>
+                                    <th>散片/渠道参考</th>
+                                    <th>国行盒装参考</th>
+                                    <th>二手流通区间</th>
+                                    <th>极客避坑与操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hwTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination-bar">
+                        <span id="hwPageInfo" class="mono"></span>
+                        <div class="page-btns">
+                            <button type="button" class="btn btn-secondary btn-sm" id="hwPrevBtn">上一页</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="hwNextBtn">下一页</button>
+                        </div>
+                    </div>
+
+                    <div class="panel build-cart-box">
+                        <div class="build-cart-head">
+                            <h4>我的预估装机配置单（单槽防重 · 自动检测插槽与内存冲突）</h4>
+                            <button type="button" class="btn btn-outline btn-sm" id="clearCartBtn">清空配置单</button>
+                        </div>
+                        <div id="buildCartItems" class="build-cart-items"></div>
+                        <div id="cartCompatAlert" class="ticket-fallback-box hidden"></div>
+                        <div class="build-cart-foot">
+                            <div>参考预算区间汇总：<span id="cartTotalPrice" class="cart-total">¥0</span></div>
+                            <button type="button" class="btn btn-primary" id="lockQuoteBtn">复制配置单并联系客服锁定当日实价</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: 整机残值计算 + PureDriver 验机单解析脱敏 -->
+                <div id="tab-calculator" class="hw-tab-pane">
+                    <div class="panel feature-box">
+                        <div class="tools-grid">
+                            <div>
+                                <div class="form-group">
+                                    <label class="form-label" for="calcCpu">1. 处理器平台档次</label>
+                                    <select id="calcCpu" class="form-select">
+                                        <option value="1200">Intel 12~14代 / Core Ultra 系列</option>
+                                        <option value="580">Intel 8~11代 酷睿</option>
+                                        <option value="220">Intel 7代及更早平台</option>
+                                        <option value="1100">AMD Ryzen 7000 / 9000 (AM5)</option>
+                                        <option value="480">AMD Ryzen 3000 / 5000 (AM4)</option>
+                                        <option value="80">老旧双核/古董架构</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="calcGpu">2. 独立显卡档次</label>
+                                    <select id="calcGpu" class="form-select">
+                                        <option value="2100">RTX 40 / RTX 50 / RX 9000 主力系列</option>
+                                        <option value="1200">RTX 30 / RX 6000 系列</option>
+                                        <option value="550">GTX 16 / RTX 20 系列</option>
+                                        <option value="220">GTX 9 / 10 系列</option>
+                                        <option value="0">无独立显卡 / 核显主机</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="calcRam">3. 运行内存容量</label>
+                                    <select id="calcRam" class="form-select">
+                                        <option value="300">32GB 及以上 (DDR4/DDR5)</option>
+                                        <option value="150" selected>16GB 双通道</option>
+                                        <option value="70">8GB 基础容量</option>
+                                        <option value="30">4GB 及以下</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="calcDisk">4. 存储与健康状态</label>
+                                    <select id="calcDisk" class="form-select">
+                                        <option value="220">1TB+ NVMe 固态（健康无暗病）</option>
+                                        <option value="110" selected>512GB NVMe/SATA 固态</option>
+                                        <option value="40">机械硬盘 / 小容量固态</option>
+                                        <option value="-150">存在掉盘/蓝屏/不开机暗病</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="panel-inset calc-result-box">
+                                    <div class="sku-sub">整机二手流通参考估值</div>
+                                    <div class="calc-price-val" id="calcPriceDisplay">¥ 1,800 ~ 2,150</div>
+                                    <div class="badge-tag badge-ok">支持浙江·台州线下置换折抵</div>
+                                </div>
+                                <div class="panel-inset feature-box">
+                                    <h4>极客维保与升级建议</h4>
+                                    <p id="calcAdviceText">评估中...</p>
+                                </div>
+                                <div class="hero-actions mt-3 mb-0">
+                                    <button type="button" class="btn btn-secondary" id="copyEvalBtn">复制粗估清单</button>
+                                    <button type="button" class="btn btn-primary" id="evalQuoteBtn">加微信/QQ人工精准核价</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel parser-box" id="parser-section">
+                        <h4>PureDriver 验机单自动估价与隐私脱敏导入（6 项白名单过滤）</h4>
+                        <p class="sku-sub">支持粘贴 坤坤驱动 PureDriver 首页导出的「配置晒单版」或「深度验机详单」。系统自动剥离 UUID / SN / PN / FW / MAC 串码，并调用单库价格引擎匹配二手参考。</p>
+                        <div class="form-group mt-2">
+                            <textarea id="reportPasteInput" class="form-textarea" rows="5" placeholder="请在此粘贴从 PureDriver 复制的验机文本..."></textarea>
+                        </div>
+                        <div class="hero-actions mb-0">
+                            <button type="button" class="btn btn-primary" id="parseReportBtn">解析并脱敏估价</button>
+                            <button type="button" class="btn btn-secondary hidden" id="importReportTicketBtn">将 6 项脱敏摘要导入预约工单</button>
+                        </div>
+                        <pre id="parserResultBox" class="panel-inset parser-output hidden"></pre>
+                    </div>
+                </div>
+
+                <!-- Tab 3: 系统兼容性体检 -->
+                <div id="tab-compatibility" class="hw-tab-pane">
+                    <div class="panel feature-box">
+                        <div class="form-group">
+                            <label class="form-label" for="compatCpuSelect">选择处理器架构，评估 Win7 / Win10 / Win11 与 PE 适配策略</label>
+                            <select id="compatCpuSelect" class="form-select">
+                                <option value="intel-ultra">Intel 12~14代 / Core Ultra 200S (LGA1700 / LGA1851)</option>
+                                <option value="intel-mid">Intel 7~11代 酷睿 (LGA1151-v1 / v2 / LGA1200)</option>
+                                <option value="intel-old">Intel 6代及更早平台</option>
+                                <option value="amd-zen">AMD Ryzen 5000 / 7000 / 9000X3D (AM4 / AM5)</option>
+                            </select>
+                        </div>
+                        <div class="cards-3" id="diagResultGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块 6：实体芯片级维修矩阵 -->
+        <section id="service-section" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">CHIP-LEVEL HARDWARE LAB</span>
+                    <h2 class="section-title">智链实体实验室 · 线下硬核服务矩阵</h2>
+                    <p class="section-desc">手握热风枪与示波器，公开透明检测、芯片级微焊与 48H 双烤压力交付。</p>
+                </div>
+                <div class="cards-4">
+                    <div class="panel feature-box">
+                        <h4>芯片级主板与显卡微焊</h4>
+                        <p>进水氧化清腐蚀、供电击穿短路快修、核心掉电、BGA 虚焊重植与显存颗粒更换，0.1mm 飞线级工艺。</p>
+                    </div>
+                    <div class="panel feature-box">
+                        <h4>高端水冷与定制装机</h4>
+                        <p>严选正品硬件与合理风道，支持 AIDA64 单烤 FPU + FurMark 双烤压力稳定性验证。</p>
+                    </div>
+                    <div class="panel feature-box">
+                        <h4>存储掉盘与物理急救</h4>
+                        <p>固态掉盘主控故障排查、机械硬盘开盘无尘救援及误删分区底层数据抢救。</p>
+                    </div>
+                    <div class="panel feature-box">
+                        <h4>企业内网与私有云</h4>
+                        <p>企业千/万兆内网布线、软路由流控策略及群晖 / TrueNAS 私有云存储阵列维保。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块 7：主板开机快捷键速查 -->
+        <section id="cheatsheet-section" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">BOOT &amp; BIOS HOTKEY MATRIX</span>
+                    <h2 class="section-title">装机必备 · 主板开机快捷键速查表</h2>
+                    <p class="section-desc">重装系统时快速查询各品牌启动菜单（Boot Menu）与 BIOS 设置热键。</p>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="brandSearch" class="form-input" placeholder="输入品牌实时过滤，例如：华硕、微星、技嘉、联想、戴尔...">
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>设备 / 品牌厂商</th>
+                                <th>启动菜单热键</th>
+                                <th>BIOS / UEFI 热键</th>
+                                <th>维保实战建议</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cheatsheetBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块 8：台州实体门店信息与工单提交 -->
+        <section id="store-section" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">OFFLINE STORE &amp; TICKETING</span>
+                    <h2 class="section-title">线下实体门店与在线预约登记</h2>
+                    <p class="section-desc">浙江·台州线下实体店 · 预约发送定位，支持当面检测、微焊观摩与同城/寄修服务。</p>
+                </div>
+
+                <div class="split-grid">
+                    <div class="panel feature-box">
+                        <h3>智链网络科技（硬件实验室 &amp; 实体店）</h3>
+                        <ul class="store-list">
+                            <li>
+                                <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <div><strong>门店所在</strong><span>浙江·台州线下实体店 · 预约发送定位</span></div>
+                            </li>
+                            <li>
+                                <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <div><strong>营业时间</strong><span>周一至周日 09:00 - 21:00（全年无休 · 支持夜间预约急救）</span></div>
+                            </li>
+                            <li>
+                                <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <div><strong>专线电话 &amp; QQ</strong><span class="mono">136 6688 9707（微信同号） | QQ：793360638</span></div>
+                            </li>
+                        </ul>
+                        <div class="panel-inset qr-inline-box">
+                            <img src="assets/images/wechat.png" alt="智链网络科技微信二维码" width="442" height="442" loading="lazy" decoding="async">
+                            <div>
+                                <strong>微信扫码直连技术总监</strong>
+                                <p class="sku-sub">核对当日硬件实价、装机配单或发送 PureDriver 验机单诊断</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel feature-box">
+                        <h3>在线预约 / 故障快速登记</h3>
+                        <div class="form-group mt-3">
+                            <label class="form-label" for="contactInput">您的称呼 / 电话或微信号</label>
+                            <input type="text" id="contactInput" class="form-input" placeholder="如：张先生 138-xxxx-xxxx">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="serviceType">服务诉求类型</label>
+                            <select id="serviceType" class="form-select">
+                                <option value="主板/显卡芯片级故障快修">主板/显卡芯片级故障快修 (不开机/花屏/掉电)</option>
+                                <option value="全跨代整机定制与当日实价核对">全跨代整机定制与当日实价核对</option>
+                                <option value="硬盘掉盘/数据紧急抢救">硬盘掉盘/数据紧急抢救</option>
+                                <option value="PureDriver 验机排障与系统定制">PureDriver 验机排障与系统定制</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="descInput">机器型号与故障详情（可从上方一键导入脱敏验机单）</label>
+                            <textarea id="descInput" class="form-textarea" rows="4" placeholder="描述具体配置或症状，如：按下开机风扇转一下即停..."></textarea>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-block" id="submitBookingBtn">提交预约工单</button>
+                        <div id="bookingFallbackBox" class="ticket-fallback-box hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>智链网络科技 (mir.wang)</h4>
+                    <p>专注纯净底层 PE/驱动工具链自研与实体芯片级维修，严禁流氓捆绑与虚假承诺。</p>
+                    <div class="social-row">
+                        <a href="tel:13666889707" class="social-btn" title="拨打技术热线">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </a>
+                        <button type="button" class="social-btn" id="footerWechatBtn" data-alt-download="PureDriver_v1.0_x64.zip" title="查看工具指纹与客服联系">
+                            <svg viewBox="0 0 16 16"><path d="M11.176 14.429c-2.665 0-4.826-1.8-4.826-4.018 0-2.22 2.159-4.02 4.824-4.02S16 8.191 16 10.411c0 1.21-.65 2.301-1.666 3.036a.32.32 0 0 0-.12.366l.218.81a.6.6 0 0 1 .029.117.166.166 0 0 1-.162.162.2.2 0 0 1-.092-.03l-1.057-.61a.5.5 0 0 0-.256-.074.5.5 0 0 0-.142.021 5.7 5.7 0 0 1-1.576.22M9.064 9.542a.647.647 0 1 0 .557-1 .645.645 0 0 0-.646.647.6.6 0 0 0 .09.353Zm3.232.001a.646.646 0 1 0 .546-1 .645.645 0 0 0-.644.644.63.63 0 0 0 .098.356"/><path d="M0 6.826c0 1.455.781 2.765 2.001 3.656a.385.385 0 0 1 .143.439l-.161.6-.1.373a.5.5 0 0 0-.032.14.19.19 0 0 0 .193.193q.06 0 .111-.029l1.268-.733a.6.6 0 0 1 .308-.088q.088 0 .171.025a6.8 6.8 0 0 0 1.625.26 4.5 4.5 0 0 1-.177-1.251c0-2.936 2.785-5.02 5.824-5.02l.15.002C10.587 3.429 8.392 2 5.796 2 2.596 2 0 4.16 0 6.826m4.632-1.555a.77.77 0 1 1-1.54 0 .77.77 0 0 1 1.54 0m3.875 0a.77.77 0 1 1-1.54 0 .77.77 0 0 1 1.54 0"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>工具与系统分发</h4>
+                    <ul class="footer-links">
+                        <li><a href="#pe-section">智链 Win11 / Win10 PE</a></li>
+                        <li><a href="#os-section">纯净 Windows 封装库</a></li>
+                        <li><a href="#puredriver-section">坤坤驱动 PureDriver v1.0</a></li>
+                        <li><a href="#verifier-section">SHA-256 本地校验器</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>行情与维修服务</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hardware-section">Intel 7~Ultra 270 / AMD 行情</a></li>
+                        <li><a href="#parser-section">PureDriver 验机单脱敏估价</a></li>
+                        <li><a href="#service-section">芯片级主板显卡微焊</a></li>
+                        <li><a href="#cheatsheet-section">主板开机快捷键速查</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系与门店</h4>
+                    <p>地址：浙江·台州线下实体店 · 预约发送定位</p>
+                    <p>专线：<span class="mono">136 6688 9707</span>（微信同号）</p>
+                    <p>QQ：<span class="mono">793360638</span>（<span class="mono">793360638@qq.com</span>）</p>
+                    <p>官网：<a href="https://mir.wang" target="_blank" rel="noopener noreferrer">https://mir.wang</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>STAY PURE · NO BLOATWARE · NO COMPROMISE</span>
+                <span>© 2026 智链网络科技 (mir.wang) · 严禁用于任何非法商业捆绑</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 侧边极简悬浮功能按钮 -->
+    <div class="float-bar">
+        <button type="button" class="float-btn" id="openAiModalBtn" title="AI 诊断终端">AI</button>
+        <button type="button" class="float-btn" id="openWechatModalBtn" title="微信/QQ 锁价咨询">客服</button>
+        <button type="button" class="float-btn" id="backToTopBtn" title="返回顶部">顶部</button>
+    </div>
+
+    <!-- 全局 Spotlight 搜索弹窗 -->
+    <div class="modal-overlay" id="spotlightOverlay" role="dialog" aria-label="全局硬件检索">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <span class="modal-title">全局硬件、主板与热键速查 (Ctrl+K)</span>
+                <button type="button" class="modal-close" data-close-modal="spotlightOverlay">ESC 关闭</button>
+            </div>
+            <input type="text" id="spotlightInput" class="form-input" placeholder="输入型号/插槽/热键，例如：270K、9800X3D、Z890、8700K、华硕...">
+            <div id="spotlightResults" class="spotlight-results"></div>
+        </div>
+    </div>
+
+    <!-- R2 / 网盘备用下载模态框 -->
+    <div class="modal-overlay" id="altChannelModal" role="dialog" aria-label="资源下载与分流指引">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <span class="modal-title" id="altModalTitle">下载通道指引</span>
+                <button type="button" class="modal-close" data-close-modal="altChannelModal">关闭</button>
+            </div>
+            <p id="altModalDesc" class="alt-modal-desc"></p>
+            <div id="altModalR2Row" class="panel-inset feature-box hidden mt-3">
+                <div class="sku-sub">Cloudflare R2 加速直链</div>
+                <a id="altModalR2Link" href="#" target="_blank" rel="noopener noreferrer" class="checksum-code"></a>
+            </div>
+            <div id="altModalShaRow" class="panel-inset feature-box hidden mt-2">
+                <div class="sku-sub">官方核验指纹</div>
+                <div id="altModalShaText" class="checksum-code"></div>
+            </div>
+            <div class="panel-inset feature-box mt-2">
+                <div class="sku-sub">网盘提取码 / 离线驱动包获取</div>
+                <div>QQ：<strong class="mono">793360638</strong> | 微信/热线：<strong class="mono">136 6688 9707</strong></div>
+            </div>
+            <div class="hero-actions mt-3 mb-0">
+                <button type="button" class="btn btn-primary" id="altModalCopyUrlBtn">复制 R2 直链</button>
+                <button type="button" class="btn btn-secondary" data-close-modal="altChannelModal">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 客服微信/QQ锁价核对模态框 -->
+    <div class="modal-overlay" id="quoteContactModal" role="dialog" aria-label="联系客服锁定当日实价">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <span class="modal-title">联系智链客服 · 锁定当日硬件实时拿货价</span>
+                <button type="button" class="modal-close" data-close-modal="quoteContactModal">关闭</button>
+            </div>
+            <div class="panel-inset qr-inline-box mt-0">
+                <img src="assets/images/wechat.png" alt="智链微信二维码" width="442" height="442" loading="lazy" decoding="async">
+                <div>
+                    <strong>扫码加技术总监微信（同号：136 6688 9707）</strong>
+                    <div class="sku-sub">QQ：793360638 | 浙江·台州线下实体店 · 预约发送定位</div>
+                </div>
+            </div>
+            <div class="form-group mt-3">
+                <label class="form-label" for="quotePayloadText">已为您整理好的待核价清单（一键复制后粘贴发送即可）：</label>
+                <textarea id="quotePayloadText" class="form-textarea" rows="6"></textarea>
+            </div>
+            <div class="hero-actions mb-0">
+                <button type="button" class="btn btn-primary" id="quoteCopyBtn">一键复制清单</button>
+                <button type="button" class="btn btn-secondary" data-close-modal="quoteContactModal">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI 极客诊断终端模态框 -->
+    <div class="modal-overlay" id="aiChatModal" role="dialog" aria-label="智链 AI 极客诊断终端">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <span class="modal-title">智链排障与装机快速诊断终端</span>
+                <button type="button" class="modal-close" data-close-modal="aiChatModal">关闭</button>
+            </div>
+            <div class="ai-chat-body" id="aiChatBody">
+                <div class="chat-bubble">您好，请直接输入故障现象（如进水不开机、0x7B蓝屏、硬盘掉盘）或预算用途；系统会同步生成工单编号。</div>
+            </div>
+            <div class="form-group">
+                <input type="text" id="aiUserContact" class="form-input" placeholder="您的称呼或电话/微信（选填）">
+            </div>
+            <div class="form-group">
+                <textarea id="aiUserMsg" class="form-textarea" rows="2" placeholder="输入症状或装机需求..."></textarea>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="aiSendBtn">发送并记录诊断工单</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-notify" role="status" aria-live="polite"></div>
+</body>
+</html>
