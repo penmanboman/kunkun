@@ -68,7 +68,29 @@
         return item.trayRange || item.boxRange || item.usedRange || [0, 0];
     }
 
-    // ==================== 1. 移动端抽屉 & 基础导航 ====================
+    function normSearch(text) {
+        return String(text || "").toLowerCase().replace(/[\s\-_]+/g, "");
+    }
+
+    function fuzzyMatchQuery(haystackRaw, queryRaw) {
+        var qRaw = String(queryRaw || "").trim().toLowerCase();
+        if (!qRaw) return true;
+        var hayRaw = String(haystackRaw || "").toLowerCase();
+        var hayNorm = normSearch(hayRaw);
+        var qNorm = normSearch(qRaw);
+        if (qNorm && hayNorm.indexOf(qNorm) > -1) return true;
+
+        var tokens = qRaw.split(/\s+/).filter(Boolean);
+        if (tokens.length > 1) {
+            return tokens.every(function (tok) {
+                var tn = normSearch(tok);
+                return hayNorm.indexOf(tn) > -1 || hayRaw.indexOf(tok) > -1;
+            });
+        }
+        return false;
+    }
+
+    // ==================== 1. 移动端抽屉 & 基础导航 / 右侧悬浮栏 ====================
     function initNavigation() {
         var mobileBtn = $("mobileMenuBtn");
         var drawer = $("mobileDrawer");
@@ -86,8 +108,22 @@
         var topBtn = $("backToTopBtn");
         if (topBtn) {
             topBtn.addEventListener("click", function () {
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                if ("scrollBehavior" in document.documentElement.style) {
+                    try {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                        return;
+                    } catch (e) {}
+                }
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
             });
+
+            var onScroll = function () {
+                var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+                topBtn.classList.toggle("is-visible", y > 240);
+            };
+            window.addEventListener("scroll", onScroll, { passive: true });
+            onScroll();
         }
     }
 
@@ -197,8 +233,8 @@
             if (state.gen !== "all" && item.gen !== state.gen) return false;
 
             if (state.query) {
-                var hay = (item.name + " " + item.specs + " " + item.gen + " " + (item.socket || "") + " " + (item.memoryType || "") + " " + item.note).toLowerCase();
-                if (hay.indexOf(state.query) === -1) return false;
+                var hay = item.name + " " + item.specs + " " + item.gen + " " + (item.socket || "") + " " + (item.memoryType || "") + " " + item.note;
+                if (!fuzzyMatchQuery(hay, state.query)) return false;
             }
             return true;
         });
@@ -754,10 +790,10 @@
         var pool = buildSpotlightPool();
 
         function render(q) {
-            var kw = String(q || "").trim().toLowerCase();
+            var kw = String(q || "").trim();
             var list = pool.filter(function (item) {
                 if (!kw) return true;
-                return (item.title + " " + item.desc + " " + item.badge).toLowerCase().indexOf(kw) > -1;
+                return fuzzyMatchQuery(item.title + " " + item.desc + " " + item.badge, kw);
             }).slice(0, 10);
 
             if (list.length === 0) {
@@ -937,6 +973,10 @@
         var openWechatBtn = $("openWechatModalBtn");
         if (openWechatBtn) {
             openWechatBtn.addEventListener("click", function () { openQuoteModal(); });
+        }
+        var openHotlineBtn = $("openHotlineModalBtn");
+        if (openHotlineBtn) {
+            openHotlineBtn.addEventListener("click", function () { openQuoteModal(); });
         }
 
         var aiSendBtn = $("aiSendBtn");
