@@ -1,10 +1,10 @@
-# Cloudflare Pages 安全响应头与缓存策略（Phase 2.0-A · 严格 script-src 'self' CSP）
+# Cloudflare Pages 安全响应头与缓存策略（UFO 终端版式 · 严格 script-src CSP + JSON-LD 精确哈希）
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://qmsg.zendee.cn; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-bgo0YughturLPBUcQawwZzKNehsxh1+9cKL35pb3Cgs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
 
 /
   Cache-Control: public, max-age=0, must-revalidate
@@ -16,9 +16,8 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=0, must-revalidate
 
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
-
-/assets/js/hardware-data.js
-  ! Cache-Control
-  Cache-Control: public, max-age=0, must-revalidate

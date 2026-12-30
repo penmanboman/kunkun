@@ -70,11 +70,21 @@ window.ZhilianParser = (function () {
         };
         var mode = "";
         var redactedCount = 0;
+        var ignoredSensitiveLines = 0;
+        var looseSensitive = /(序列号|串号|(?:^|\s)(?:SN|S\/N|PN|FW|UUID|MAC)\s*[:=]|\b([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b|[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})/i;
 
         for (var i = 0; i < lines.length; i++) {
             var rawLine = lines[i];
             var line = rawLine.trim();
             if (!line) continue;
+
+            var isWhitelisted = /^(机型|系统|CPU|主板(BIOS)?|内存总览|内存|显卡|硬盘|物理硬盘|显示器|声卡|网卡)\s*:/i.test(line)
+                || (mode === "disks" && line.indexOf("-") === 0);
+            if (!isWhitelisted && looseSensitive.test(line)) {
+                ignoredSensitiveLines++;
+                redactedCount++;
+                continue;
+            }
 
             if (/^UUID\s*:/i.test(line)) {
                 redactedCount++;
@@ -165,6 +175,7 @@ window.ZhilianParser = (function () {
             ok: true,
             parsed: parsed,
             redactedCount: redactedCount,
+            ignoredSensitiveLines: ignoredSensitiveLines,
             matchedCpu: cpuHit,
             matchedGpu: gpuHit,
             estLow: estLow,

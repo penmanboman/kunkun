@@ -4,6 +4,7 @@
  * ========================================================================== */
 window.ZHILIAN_SITE_DATA = {
     R2_BASE_URL: "https://dl.mir.wang/",
+    BAIDU_PAN_URL: "https://pan.baidu.com/s/1vfVC0RvWAld2lx5PLYEieg?pwd=",
     R2_ASSET_READY: {
         "PureDriver_v1.0_x64.zip": true,
         "01_KunKun_Win11_PE_x64.iso": true,
@@ -20,42 +21,41 @@ window.ZHILIAN_SITE_DATA = {
         email: "793360638@qq.com",
         hotline: "136 6688 9707",
         hours: "周一至周日 09:00 - 21:00（支持夜间预约急救）",
-        locationHint: "浙江·台州线下实体店 · 预约发送定位",
-        qmsgKey: ""
+        locationHint: "浙江·台州线下实体店 · 预约发送定位"
     },
     DOWNLOAD_NOTES: {
         "PureDriver_v1.0_x64.zip": {
             title: "坤坤驱动 PureDriver v1.0 (x64 绿色便携版)",
-            desc: "已上线 Cloudflare R2 全球加速直链。若需离线显卡/主板 .7z 整合驱动包或百度网盘备用分流，请通过下方 QQ 或微信联系发送。",
+            desc: "统一通过百度网盘通道分发，另保留 Cloudflare R2 加速直链备用。下载后请使用页面内置 SHA-256 校验器比对官方指纹。",
             shaAnchor: "puredriver-sha256"
         },
         "01_KunKun_Win11_PE_x64.iso": {
             title: "Win11 PE x64 旗舰装机版",
-            desc: "支持 Cloudflare R2 直链下载（948 MB 实测镜像）。如需百度网盘高速转存提取码，请联系门店客服获取。"
+            desc: "948 MB 实测镜像，统一通过百度网盘通道下载；R2 加速直链作为备用分流。"
         },
         "02_KunKun_Win10_PE_Mini.iso": {
             title: "Win10 PE Mini 轻量维护版",
-            desc: "398 MB 轻量版急救镜像，老旧笔记本推荐。已启用 R2 直链下载，也可联系客服索取网盘备用链。"
+            desc: "398 MB 轻量版急救镜像，老旧笔记本推荐；统一走百度网盘通道下载。"
         },
         "03_MAXDOS_经典多功能维护工具箱.img": {
             title: "MAXDOS 经典底层维护箱",
-            desc: "11.3 MB DOS 底层盘检与密码工具镜像，支持 R2 直链或联系客服获取备用通道。"
+            desc: "11.3 MB DOS 底层盘检与密码工具镜像，统一走百度网盘通道下载。"
         },
         "坤坤软件.exe": {
             title: "智链装机必备神器 v2.0",
-            desc: "3.88 MB 原生 WinForms 单文件装机工具，内置 WinRAR 7.13 与 10 款官方纯净软件静默安装。"
+            desc: "3.88 MB 原生 WinForms 单文件装机工具，内置 WinRAR 7.13 与 10 款官方纯净软件静默安装，统一走百度网盘通道下载。"
         },
         "Win11_24H2_Pro_Zhilian_Clean_v4.wim": {
             title: "Windows 11 24H2 极客旗舰纯净版 (6.2 GB)",
-            desc: "系统镜像体积较大，当前统一通过网盘高速分流分发（R2_ASSET_READY=false 防大包超时 404）。请联系微信或 QQ：793360638 获取专属提取码。"
+            desc: "大型系统镜像统一通过百度网盘通道分发；如需离线驱动整包或提取协助，请联系微信或 QQ：793360638。"
         },
         "Win10_22H2_Gaming_Zhilian_Clean_v3.wim": {
             title: "Windows 10 22H2 极客电竞办公版 (5.1 GB)",
-            desc: "大型系统封装镜像，当前统一走网盘分流提取。请联系微信或 QQ：793360638 获取直通提取码。"
+            desc: "大型系统封装镜像统一通过百度网盘通道分发；如需协助请联系微信或 QQ：793360638。"
         },
         "Win7_SP1_NVMe_USB3_Zhilian_v2.esd": {
             title: "Windows 7 SP1 NVMe/USB3 怀旧兼容版 (3.8 GB)",
-            desc: "大型系统封装镜像，当前统一走网盘分流提取。请联系微信或 QQ：793360638 获取直通提取码。"
+            desc: "大型系统封装镜像统一通过百度网盘通道分发；如需协助请联系微信或 QQ：793360638。"
         }
     },
     CHEATSHEET: [
