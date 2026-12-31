@@ -260,20 +260,21 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .hero-visual { position: relative; width: 100%; display: flex; justify-content: flex-end; }
 .radar-scan {
     width: min(450px, 100%); aspect-ratio: 1; height: auto;
-    border: 1px dashed rgba(255,255,255,0.24);
+    border: 1px dashed rgba(255,255,255,0.32);
     border-radius: 50%; position: relative; margin: 0;
     background: radial-gradient(circle, rgba(0,240,255,0.03) 0%, transparent 70%);
 }
 .grid-lines {
     position: absolute; width: 100%; height: 100%; border-radius: 50%;
-    background: repeating-linear-gradient(0deg, transparent, transparent 74px, rgba(255,255,255,0.08) 75px),
-                repeating-linear-gradient(90deg, transparent, transparent 74px, rgba(255,255,255,0.08) 75px);
+    background: repeating-linear-gradient(0deg, transparent, transparent 74px, rgba(255,255,255,0.11) 75px),
+                repeating-linear-gradient(90deg, transparent, transparent 74px, rgba(255,255,255,0.11) 75px);
 }
 .radar-beam {
     width: 50%; height: 50%; position: absolute; top: 0; left: 50%;
     transform-origin: bottom left;
-    background: linear-gradient(90deg, rgba(0,240,255,0.15), transparent);
-    animation: radarSpin 5s infinite linear;
+    background: linear-gradient(90deg, rgba(0,240,255,0.36) 0%, rgba(0,240,255,0.10) 55%, transparent 100%);
+    box-shadow: inset 0 1px 0 rgba(0,240,255,0.55);
+    animation: radarSpin 4s infinite linear;
     clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 body.hero-off .radar-beam,
@@ -281,8 +282,8 @@ body.hero-off .target-point,
 body.hero-off .target-point::after { animation-play-state: paused; }
 /* v4.0 staggered target blips: 12 positions/periods/phases, zero inline styles for strict CSP */
 .target-point {
-    width: 5px; height: 5px; color: #fff; background: currentColor; position: absolute;
-    border-radius: 50%; box-shadow: 0 0 10px currentColor; opacity: .22;
+    width: 6px; height: 6px; color: #fff; background: currentColor; position: absolute;
+    border-radius: 50%; box-shadow: 0 0 12px currentColor; opacity: .28;
     animation: targetBlink 3s ease-in-out infinite;
 }
 .target-point.tp-1  { top: 30%; left: 40%; animation-duration: 2.7s; animation-delay: -0.4s; }
@@ -305,13 +306,13 @@ body.hero-off .target-point::after { animation-play-state: paused; }
 }
 @keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes targetBlink {
-    0%, 100% { opacity: .18; transform: scale(.75); }
-    42% { opacity: 1; transform: scale(1.2); }
-    62% { opacity: .35; transform: scale(.9); }
+    0%, 100% { opacity: .28; transform: scale(.8); }
+    42% { opacity: 1; transform: scale(1.25); }
+    62% { opacity: .45; transform: scale(.95); }
 }
 @keyframes targetPulse {
-    0% { transform: scale(.45); opacity: .65; }
-    65%, 100% { transform: scale(2.2); opacity: 0; }
+    0% { transform: scale(.45); opacity: .8; }
+    65%, 100% { transform: scale(2.6); opacity: 0; }
 }
 
 .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; font-size: var(--fs-micro); gap: 10px; opacity: 0.72; }

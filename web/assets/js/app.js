@@ -156,12 +156,28 @@
         }
         var loaded = false;
         var inView = true;
+        var watchdog = 0;
+        var clearWatchdog = function () { if (watchdog) { window.clearTimeout(watchdog); watchdog = 0; } };
+        /* Cross-border CDN stalls must not leave a hanging media request: abort after 8s, poster + radar stay alive */
+        var armWatchdog = function () {
+            clearWatchdog();
+            watchdog = window.setTimeout(function () {
+                if (video.readyState < 2) {
+                    video.pause();
+                    video.removeAttribute("src");
+                    video.load();
+                    video.dataset.fallback = "1";
+                }
+            }, 8000);
+        };
+        video.addEventListener("loadeddata", clearWatchdog);
         var loadAndPlay = function () {
-            if (document.hidden || !inView) return;
+            if (document.hidden || !inView || video.dataset.fallback === "1") return;
             if (!loaded) {
                 loaded = true;
                 video.src = src;
                 video.removeAttribute("data-src");
+                armWatchdog();
             }
             var p = video.play();
             if (p && typeof p.catch === "function") p.catch(function () { /* 自动播放受限时保留 poster */ });
