@@ -237,14 +237,37 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
     object-fit: cover; object-position: 50% 50%;
     opacity: .46; filter: saturate(.75) contrast(1.06) brightness(1.06);
     pointer-events: none; z-index: 0;
-    animation: heroDrift 24s ease-in-out infinite alternate;
+    animation: heroDrift 10s ease-in-out infinite alternate;
 }
-/* v4.2 poster itself drifts subtly, so the macro layer never looks frozen on slow cross-border links */
+/* v4.4 poster itself drifts perceptibly, so the macro layer never looks frozen on slow cross-border links */
 @keyframes heroDrift {
-    0% { transform: scale(1.02) translate3d(-0.6%, -0.4%, 0); }
-    100% { transform: scale(1.05) translate3d(0.6%, 0.5%, 0); }
+    0% { transform: scale(1.02) translate3d(-1.8%, -1.2%, 0); }
+    100% { transform: scale(1.08) translate3d(1.8%, 1.2%, 0); }
 }
 body.hero-off .hero-bg-video { animation-play-state: paused; }
+/* v4.4 CSS motion backbone: continuous visible motion with zero network dependency */
+.hero-motion-layer {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.hero-motion-layer::before {
+    content: ""; position: absolute; top: -20%; bottom: -20%; left: -45%; width: 38%;
+    background: linear-gradient(90deg, transparent 0%, rgba(0,240,255,0.16) 45%, rgba(204,255,0,0.10) 55%, transparent 100%);
+    animation: heroSweep 6.5s ease-in-out infinite;
+    will-change: transform;
+}
+.hero-motion-layer::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 72% 48%, rgba(0,240,255,0.13) 0%, transparent 56%);
+    animation: heroPulse 5s ease-in-out infinite alternate;
+}
+@keyframes heroSweep {
+    0% { transform: translate3d(0, 0, 0) skewX(-18deg); opacity: .25; }
+    50% { opacity: 1; }
+    100% { transform: translate3d(380%, 0, 0) skewX(-18deg); opacity: .25; }
+}
+@keyframes heroPulse { 0% { opacity: .35; } 100% { opacity: 1; } }
+body.hero-off .hero-motion-layer::before,
+body.hero-off .hero-motion-layer::after { animation-play-state: paused; }
 .hero::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
     background:
@@ -271,6 +294,16 @@ body.hero-off .hero-bg-video { animation-play-state: paused; }
     border-radius: 50%; position: relative; margin: 0;
     background: radial-gradient(circle, rgba(0,240,255,0.03) 0%, transparent 70%);
 }
+/* v4.4 counter-rotating tick ring: unmistakable rotation cue even between beam sweeps */
+.radar-scan::after {
+    content: ""; position: absolute; inset: -14px; border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgba(0,240,255,0.65) 0deg 1.4deg, transparent 1.4deg 15deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 97%, #000 97% 100%);
+    mask: radial-gradient(circle, transparent 0 97%, #000 97% 100%);
+    opacity: .72; pointer-events: none;
+    animation: radarSpin 14s infinite linear reverse;
+}
+body.hero-off .radar-scan::after { animation-play-state: paused; }
 .grid-lines {
     position: absolute; width: 100%; height: 100%; border-radius: 50%;
     background: repeating-linear-gradient(0deg, transparent, transparent 74px, rgba(255,255,255,0.11) 75px),
@@ -861,7 +894,14 @@ select option { background: #0d0d0d; color: #eee; }
     .radar-scan { width: 240px; height: 240px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .blink-dot, .status-light, .blink, .scan-line, .ambient-light, .radar-beam, .target-point, .target-point::after, .hero-bg-video { animation: none !important; }
+    /* v4.4: reduced motion means no fast sweeps / blinking / displacement, NOT a dead Hero */
+    .blink-dot, .status-light, .blink, .scan-line, .ambient-light, .hero-bg-video { animation: none !important; }
+    .hero-motion-layer::before { animation: none !important; opacity: .55; }
+    .hero-motion-layer::after { animation: none !important; opacity: .7; }
+    .radar-beam { animation: radarSpin 12s infinite linear; }
+    .radar-scan::after { animation: none !important; opacity: .55; }
+    .target-point { animation: none !important; opacity: .85; }
+    .target-point.beacon::after { animation: none !important; opacity: .55; }
     html.js-ready .reveal { opacity: 1; transform: none; }
 }
 
@@ -958,6 +998,9 @@ select option { background: #0d0d0d; color: #eee; }
 #hwPriceTable th.col-empty, #hwPriceTable td.col-empty { display: none; }
 
 body.motion-idle .hero-bg-video,
+body.motion-idle .hero-motion-layer::before,
+body.motion-idle .hero-motion-layer::after,
+body.motion-idle .radar-scan::after,
 body.motion-idle .guard-pulse,
 body.motion-idle .blink-dot,
 body.motion-idle .status-light,
