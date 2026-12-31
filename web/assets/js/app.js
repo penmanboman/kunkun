@@ -150,6 +150,17 @@
         var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
         var saveData = !!(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
+        var failKey = "zhilian_hero_video_fail";
+        var readVideoFail = function () { try { return sessionStorage.getItem(failKey) === "1"; } catch (e) { return false; } };
+        var writeVideoFail = function (failed) {
+            try { if (failed) sessionStorage.setItem(failKey, "1"); else sessionStorage.removeItem(failKey); } catch (e) {}
+        };
+        /* Session-level failure memory: a stalled cross-border link must not retry on every navigation */
+        if (readVideoFail()) {
+            video.dataset.fallback = "1";
+            video.removeAttribute("data-src");
+            return;
+        }
         if (reduceMotion || saveData) {
             video.removeAttribute("data-src");
             return;
@@ -167,10 +178,15 @@
                     video.removeAttribute("src");
                     video.load();
                     video.dataset.fallback = "1";
+                    writeVideoFail(true);
                 }
             }, 8000);
         };
-        video.addEventListener("loadeddata", clearWatchdog);
+        video.addEventListener("loadeddata", function () {
+            clearWatchdog();
+            video.dataset.fallback = "";
+            writeVideoFail(false);
+        });
         var loadAndPlay = function () {
             if (document.hidden || !inView || video.dataset.fallback === "1") return;
             if (!loaded) {

@@ -237,7 +237,14 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
     object-fit: cover; object-position: 50% 50%;
     opacity: .46; filter: saturate(.75) contrast(1.06) brightness(1.06);
     pointer-events: none; z-index: 0;
+    animation: heroDrift 24s ease-in-out infinite alternate;
 }
+/* v4.2 poster itself drifts subtly, so the macro layer never looks frozen on slow cross-border links */
+@keyframes heroDrift {
+    0% { transform: scale(1.02) translate3d(-0.6%, -0.4%, 0); }
+    100% { transform: scale(1.05) translate3d(0.6%, 0.5%, 0); }
+}
+body.hero-off .hero-bg-video { animation-play-state: paused; }
 .hero::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
     background:
@@ -852,7 +859,7 @@ select option { background: #0d0d0d; color: #eee; }
     .radar-scan { width: 240px; height: 240px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .blink-dot, .status-light, .blink, .scan-line, .ambient-light, .radar-beam, .target-point, .target-point::after { animation: none !important; }
+    .blink-dot, .status-light, .blink, .scan-line, .ambient-light, .radar-beam, .target-point, .target-point::after, .hero-bg-video { animation: none !important; }
     html.js-ready .reveal { opacity: 1; transform: none; }
 }
 
@@ -948,6 +955,7 @@ select option { background: #0d0d0d; color: #eee; }
 #hwPriceTable tbody tr:hover td { background: #0d1006; }
 #hwPriceTable th.col-empty, #hwPriceTable td.col-empty { display: none; }
 
+body.motion-idle .hero-bg-video,
 body.motion-idle .guard-pulse,
 body.motion-idle .blink-dot,
 body.motion-idle .status-light,
