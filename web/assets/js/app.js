@@ -108,7 +108,7 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08 });
+        }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
         for (var j = 0; j < reveals.length; j++) observer.observe(reveals[j]);
     }
 
