@@ -168,7 +168,8 @@ window.ZhilianParser = (function () {
             "3. CPU : " + (parsed.cpu || "未识别"),
             "4. 主板: " + (parsed.board || "未识别"),
             "5. 内存: " + (parsed.ram || "未识别"),
-            "6. 显卡与硬盘: " + (parsed.gpu || "核显/未识别") + (parsed.disks.length ? " | " + parsed.disks.slice(0, 2).join(" ; ") : "")
+            "6. 显卡与硬盘: " + (parsed.gpu || "核显/未识别") + (parsed.disks.length ? " | " + parsed.disks.slice(0, 2).join(" ; ") : ""),
+            "7. 报价口径: 以上估值为参考区间，以门店当日实盘与当面验机结论为准（先检测后报价）。"
         ];
 
         return {

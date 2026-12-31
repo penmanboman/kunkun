@@ -13,14 +13,16 @@
     <link rel="canonical" href="https://mir.wang/">
     <title>智链网络科技 · 智链PE × 坤坤驱动 PureDriver × 全跨代硬件行情中心</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-    <link rel="stylesheet" href="assets/css/style.css?v=ff0495fa">
+    <link rel="stylesheet" href="assets/css/style.css?v=a54d3c3a">
     <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"智链网络科技","url":"https://mir.wang/","telephone":"13666889707","contactPoint":{"@type":"ContactPoint","telephone":"13666889707","contactType":"technical support"}},{"@type":"WebSite","name":"智链网络科技 · 智链PE × 坤坤驱动 PureDriver × 全跨代硬件行情中心","url":"https://mir.wang/","inLanguage":"zh-CN"},{"@type":"SoftwareApplication","name":"坤坤驱动 PureDriver v1.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 7 SP1 ~ Windows 11 (x64)","url":"https://mir.wang/#puredriver-section","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}]}</script>
-    <script defer src="assets/js/hardware-data.js?v=ff0495fa"></script>
-    <script defer src="assets/js/data.js?v=ff0495fa"></script>
-    <script defer src="assets/js/parser.js?v=ff0495fa"></script>
-    <script defer src="assets/js/app.js?v=ff0495fa"></script>
+    <script defer src="assets/js/hardware-data.js?v=a54d3c3a"></script>
+    <script defer src="assets/js/data.js?v=a54d3c3a"></script>
+    <script defer src="assets/js/release-data.js?v=a54d3c3a"></script>
+    <script defer src="assets/js/parser.js?v=a54d3c3a"></script>
+    <script defer src="assets/js/app.js?v=a54d3c3a"></script>
 </head>
 <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
         <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 11h11.2l-4.6-4.6L12 5l7 7-7 7-1.4-1.4 4.6-4.6H4z"/></symbol>
         <symbol id="i-chip" viewBox="0 0 24 24"><path d="M9 2v2H7a2 2 0 0 0-2 2v2H3v2h2v4H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-4h2V8h-2V6a2 2 0 0 0-2-2h-2V2h-2v2h-2V2H9zm2 6h2v2h2v2h-2v2h-2v2h-2v-2H7v-2h2v-2h2V8z"/></symbol>
@@ -98,6 +100,10 @@
     <main id="top">
         <!-- 1. Hero：100vh + 雷达扫描 -->
         <section id="home" class="hero">
+            <!-- Lightweight motherboard macro loop: poster first, src injected on idle, zero external requests -->
+            <video id="heroBgVideo" class="hero-bg-video" muted loop playsinline preload="none"
+                   poster="assets/media/motherboard-poster.jpg" data-src="assets/media/motherboard-loop.mp4"
+                   aria-hidden="true" tabindex="-1"></video>
             <div class="container hero-container">
                 <div class="hero-text">
                     <div class="status-indicator">
@@ -125,7 +131,16 @@
                         <div class="grid-lines"></div>
                         <div class="target-point tp-1"></div>
                         <div class="target-point tp-2"></div>
-                        <div class="target-point tp-3"></div>
+                        <div class="target-point tp-3 beacon"></div>
+                        <div class="target-point tp-4"></div>
+                        <div class="target-point tp-5"></div>
+                        <div class="target-point tp-6 beacon"></div>
+                        <div class="target-point tp-7"></div>
+                        <div class="target-point tp-8"></div>
+                        <div class="target-point tp-9"></div>
+                        <div class="target-point tp-10"></div>
+                        <div class="target-point tp-11 beacon"></div>
+                        <div class="target-point tp-12"></div>
                     </div>
                 </div>
             </div>
@@ -176,7 +191,7 @@
                 <div class="section-head">
                     <div class="label">02 // OFFICIAL RELEASE ARCHIVE</div>
                     <h2>官方发布档案与直链分发</h2>
-                    <p class="section-sub">直连 Cloudflare R2 加速域 <strong>dl.mir.wang</strong> · 全部指纹以 <a href="/SHA256SUMS.txt" class="accent-link">SHA256SUMS.txt</a> 为唯一基准</p>
+                    <p class="section-sub">统一经百度网盘分发，Cloudflare R2 加速域 <strong>dl.mir.wang</strong> 作备用直链 · 全部指纹以 <a href="/SHA256SUMS.txt" class="accent-link">SHA256SUMS.txt</a> 为唯一基准</p>
                 </div>
 
                 <div class="data-grid">
@@ -323,14 +338,43 @@
                     <div class="verifier-controls">
                         <select id="shaExpectedSelect" class="form-select" aria-label="选择校验目标官方指纹">
                             <option value="puredriver">PureDriver_v1.0_x64.zip（自动读取页面最新官方锚点）</option>
-                            <option value="6A2590C26C7DA71A0C9D7BAF1316390043A0776D0A0E7EFBC8E9944312C5E12A">坤坤软件.exe（装机必备神器）</option>
-                            <option value="6E2B65DC10AEA417D9B10BFEF05D43508C796D168A260A2FF65D72CD1FD3980F">KunKunSupport.exe（远程协助）</option>
-                            <option value="">仅计算本地文件 SHA-256（不自动比对）</option>
                         </select>
                         <input type="file" id="shaFileInput" class="form-input" aria-label="选择需要校验的本地文件">
                         <button type="button" class="btn-primary btn-compact" id="shaRunBtn">开始本地校验</button>
                     </div>
                     <div id="shaVerifyResult" class="verifier-result hidden"></div>
+                </div>
+
+                <!-- 发行档案与更新记录：单一真源 release-data.js，所有指纹对齐 SHA256SUMS.txt -->
+                <div class="verifier-panel reveal" id="release-log-section">
+                    <div class="verifier-header">
+                        <div>
+                            <div class="label label-tight">RELEASE LOG // VERIFIED BUILD ARCHIVE</div>
+                            <h3>发行档案与版本更新记录</h3>
+                            <p class="sku-sub">按真实打包日期列出全部官方发行包、字节数与 SHA-256 指纹；每次发版同步更新 <a href="/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="accent-link">SHA256SUMS.txt</a>，可据此判断自己是否拿到最新完整包。</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap release-table-wrap">
+                        <table class="data-table release-table" id="releaseLogTable">
+                            <thead>
+                                <tr><th>发行文件 / 版本</th><th>构建日期</th><th>真实大小</th><th>更新要点</th><th>官方 SHA-256</th></tr>
+                            </thead>
+                            <tbody id="releaseLogBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="sku-sub release-footnote">注：PureDriver 发行包名为 v1.0，内置扫描引擎输出标识为 V6.1；ISO 与工具包均以实际构建日期归档，不虚构版本代号。</p>
+                </div>
+
+                <!-- 验真与防假指引：官方域名、哈希、SmartScreen 与 VirusTotal 判读 -->
+                <div class="verifier-panel reveal" id="trust-section">
+                    <div class="verifier-header">
+                        <div>
+                            <div class="label label-tight">AUTHENTICITY // OFFICIAL DOMAINS &amp; CHECKSUM</div>
+                            <h3>验真与防假指引（下载前必读）</h3>
+                            <p class="sku-sub">官方域名：<strong id="officialDomainList">mir.wang · dl.mir.wang</strong> · 唯一指纹基准：<a href="/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="accent-link">/SHA256SUMS.txt</a></p>
+                        </div>
+                    </div>
+                    <div class="cards-2" id="verifyGuideList"></div>
                 </div>
             </div>
         </section>
@@ -396,7 +440,7 @@
                             <div class="toolbar-top">
                                 <div class="search-wrap">
                                     <svg class="ico"><use href="#i-search"/></svg>
-                                    <input type="text" id="hwSearchInput" class="form-input form-input-search" placeholder="输入型号 / 插槽 / DDR 过滤，例如 9800X3D、B850、DDR5…">
+                                    <input type="text" id="hwSearchInput" class="form-input form-input-search" aria-label="按型号、插槽或 DDR 代际过滤硬件行情" placeholder="输入型号 / 插槽 / DDR 过滤，例如 9800X3D、B850、DDR5…">
                                 </div>
                                 <div class="filter-pills">
                                     <button type="button" class="filter-pill active" data-hw-cat="all">全部平台</button>
@@ -412,20 +456,26 @@
                                 <span id="compatBannerText"></span>
                                 <button type="button" class="btn-compact" id="clearCompatBtn">重置兼容筛选</button>
                             </div>
+                            <div class="catalog-guard" id="catalogGuardBar" role="note">
+                                <strong>参考区间 · 以门店当日实盘为准</strong>
+                                <span id="calibrationStats">按 SKU 校准状态分级显示</span>
+                                <a href="#store-section" class="accent-link">加微信/电话锁定实价 →</a>
+                                <span class="table-swipe-hint">左右滑动查看完整报价 →</span>
+                            </div>
                             <div class="catalog-meta-row">
-                                <span id="catalogUpdatedAt" class="mono"></span>
+                                <span class="catalog-meta-left"><span class="guard-pulse" aria-hidden="true"></span><span id="catalogUpdatedAt" class="mono"></span></span>
                                 <span id="catalogDisclaimer"></span>
                             </div>
                         </div>
 
-                        <div class="table-wrap">
+                        <div class="table-wrap hw-table-wrap">
                             <table class="data-table" id="hwPriceTable">
                                 <thead>
                                     <tr>
                                         <th>型号与代际/插槽</th>
                                         <th>核心规格参数</th>
-                                        <th>散片/渠道参考</th>
-                                        <th>国行盒装参考</th>
+                                        <th data-col="tray">散片/渠道参考</th>
+                                        <th data-col="box">国行盒装参考</th>
                                         <th>二手流通区间</th>
                                         <th>极客避坑与操作</th>
                                     </tr>
@@ -521,7 +571,7 @@
                             <h4>PureDriver 验机单自动估价与隐私脱敏导入（6 项白名单过滤）</h4>
                             <p class="sku-sub">支持粘贴 坤坤驱动 PureDriver 首页导出的「配置晒单版」或「深度验机详单」。系统自动剥离 UUID / SN / PN / FW / MAC 串码，并调用单库价格引擎匹配二手参考。</p>
                             <div class="form-group">
-                                <textarea id="reportPasteInput" class="form-textarea" rows="5" placeholder="请在此粘贴从 PureDriver 复制的验机文本..."></textarea>
+                                <textarea id="reportPasteInput" class="form-textarea" rows="5" aria-label="粘贴 PureDriver 验机文本进行脱敏估价" placeholder="请在此粘贴从 PureDriver 复制的验机文本..."></textarea>
                             </div>
                             <div class="tool-actions">
                                 <button type="button" class="btn-primary btn-compact" id="parseReportBtn">解析并脱敏估价</button>
@@ -618,6 +668,16 @@
                     </div>
                     <p>企业千/万兆内网布线、软路由流控策略及群晖 / TrueNAS 私有云存储阵列维保。</p>
                 </div>
+                <!-- 透明计价与履约承诺：先检测后报价、修好付款、48H 双烤，不编造一口价 -->
+                <div class="service-policy reveal" id="servicePolicyBox">
+                    <div class="service-policy-head">
+                        <div class="label label-flush">04 // TRANSPARENT PRICING &amp; DELIVERY</div>
+                        <h3>透明计价流程与门店履约承诺</h3>
+                        <p id="servicePriceNotice" class="service-price-notice"></p>
+                    </div>
+                    <div class="cards-2" id="serviceFlowGrid"></div>
+                    <div class="service-slots" id="serviceSlotsBox"></div>
+                </div>
             </div>
         </section>
 
@@ -632,7 +692,7 @@
 
                 <div class="brand-search-wrap reveal">
                     <svg class="ico"><use href="#i-search"/></svg>
-                    <input type="text" id="brandSearch" class="form-input" placeholder="输入品牌实时过滤，例如：华硕、微星、技嘉、联想、戴尔...">
+                    <input type="text" id="brandSearch" class="form-input" aria-label="按品牌过滤主板开机快捷键" placeholder="输入品牌实时过滤，例如：华硕、微星、技嘉、联想、戴尔...">
                 </div>
                 <div class="table-wrap table-wrap-gap">
                     <table class="data-table">
@@ -723,7 +783,7 @@
                 <div class="contact-terminal reveal">
                     <div class="terminal-header">
                         <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                        <span>SECURE_TRANSMISSION_PROTOCOL // ZL-1.0</span>
+                        <span>LOCAL_TICKET_DRAFT // ZL-1.0</span>
                     </div>
                     <div class="terminal-body">
                         <div class="col-left">
@@ -735,8 +795,7 @@
                                 <p>&gt; 地址: 浙江·台州线下实体店 · 预约发送定位</p>
                                 <p>&gt; 营业: 周一至周日 09:00 - 21:00（全年无休 · 支持夜间预约急救）</p>
                                 <p>&gt; 专线电话 &amp; QQ: 136 6688 9707（微信同号） | QQ：793360638</p>
-                                <p>&gt; 官网: https://mir.wang</p>
-                                <p class="blink">_</p>
+                                <p>&gt; 官网: https://mir.wang <span class="blink">_</span></p>
                             </div>
                             <div class="qr-inline-box">
                                 <img src="assets/images/wechat.png" alt="智链网络科技微信二维码" width="442" height="442" loading="lazy" decoding="async">
@@ -744,6 +803,7 @@
                             </div>
                         </div>
                         <form class="terminal-form" id="ticket-form" novalidate>
+                            <p class="service-price-notice">纯静态官网不代发预约、不上传您的联系信息。请生成工单草稿后一键复制，直发微信 / QQ 或致电门店，确保消息真实触达。</p>
                             <div class="form-group">
                                 <label for="contactInput">您的称呼 / 电话或微信号</label>
                                 <input type="text" id="contactInput" placeholder="如：张先生 138-xxxx-xxxx" required>
@@ -761,8 +821,13 @@
                                 <label for="descInput">机器型号与故障详情（可从上方一键导入脱敏验机单）</label>
                                 <textarea id="descInput" rows="4" placeholder="描述具体配置或症状，如：按下开机风扇转一下即停..." required></textarea>
                             </div>
-                            <button type="button" class="btn-primary full-width" id="submitBookingBtn">提交预约工单</button>
-                            <button type="button" class="alt-link-btn ticket-clear-btn" id="clearLocalTicketsBtn">清除本机工单记录（仅保存在当前浏览器）</button>
+                            <button type="button" class="btn-primary full-width" id="submitBookingBtn">生成工单草稿并直连客服</button>
+                            <div class="booking-direct-row">
+                                <button type="button" class="btn-compact" id="bookingWechatBtn">微信二维码直连</button>
+                                <a href="tel:13666889707" class="btn-compact">直拨 136 6688 9707</a>
+                                <button type="button" class="btn-compact" id="bookingQqBtn">复制 QQ 793360638</button>
+                            </div>
+                            <button type="button" class="alt-link-btn ticket-clear-btn" id="clearLocalTicketsBtn">清除本机工单草稿（仅保存在当前浏览器）</button>
                             <div id="bookingFallbackBox" class="ticket-fallback-box hidden" aria-live="polite"></div>
                         </form>
                     </div>
@@ -789,6 +854,8 @@
                     <li><a href="#puredriver-section">坤坤驱动 PureDriver v1.0</a></li>
                     <li><a href="https://pan.baidu.com/s/1vfVC0RvWAld2lx5PLYEieg?pwd=" target="_blank" rel="noopener noreferrer">百度网盘统一下载通道</a></li>
                     <li><a href="#verifier-section">SHA-256 本地校验器</a></li>
+                    <li><a href="#release-log-section">发行档案与更新记录</a></li>
+                    <li><a href="#trust-section">官方域名与验真防假</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -797,6 +864,7 @@
                     <li><a href="#hardware-section">Intel 7~Ultra 270 / AMD 行情</a></li>
                     <li><a href="#parser-section">PureDriver 验机单脱敏估价</a></li>
                     <li><a href="#service-section">芯片级主板显卡微焊</a></li>
+                    <li><a href="#servicePolicyBox">透明计价与履约承诺</a></li>
                     <li><a href="#cheatsheet-section">主板开机快捷键速查</a></li>
                 </ul>
             </div>
@@ -814,11 +882,11 @@
         </div>
     </footer>
 
-    <!-- 右侧垂直悬浮栏：AI诊断 / 微信 / 核价 / 顶部 -->
+    <!-- 右侧垂直悬浮栏：快速诊断 / 微信 / 核价 / 顶部 -->
     <div class="float-bar" id="floatBar">
         <div class="float-item">
-            <button type="button" class="float-btn float-btn-ai" id="openAiModalBtn" title="智链排障与装机快速诊断终端">
-                <svg class="ico"><use href="#i-ai"/></svg><span>AI诊断</span>
+            <button type="button" class="float-btn float-btn-ai" id="openAiModalBtn" title="智链排障与装机快速诊断终端（本机规则辅助，不上传数据）">
+                <svg class="ico"><use href="#i-ai"/></svg><span>快速诊断</span>
             </button>
         </div>
         <div class="float-item" id="floatWechatItem">
@@ -855,7 +923,7 @@
                 <span class="modal-title">全局硬件、主板与热键速查 (Ctrl+K)</span>
                 <button type="button" class="modal-close" data-close-modal="spotlightOverlay">ESC 关闭</button>
             </div>
-            <input type="text" id="spotlightInput" class="form-input" autocomplete="off" placeholder="输入型号/插槽/热键，例如：270K、9800X3D、Z890、8700K、华硕...">
+            <input type="text" id="spotlightInput" class="form-input" autocomplete="off" aria-label="全局检索型号、插槽与热键" placeholder="输入型号/插槽/热键，例如：270K、9800X3D、Z890、8700K、华硕...">
             <div id="spotlightResults" class="spotlight-results"></div>
         </div>
     </div>
@@ -870,7 +938,7 @@
             <p id="altModalDesc" class="alt-modal-desc"></p>
             <div class="inset-box">
                 <div class="sku-sub">百度网盘统一下载通道（主通道）</div>
-                <a id="altModalPanLink" href="https://pan.baidu.com/s/1vfVC0RvWAld2lx5PLYEieg?pwd=" target="_blank" rel="noopener noreferrer" class="checksum-code">https://pan.baidu.com/s/1vfVC0RvWAld2lx5PLYEieg?pwd=
+                <a id="altModalPanLink" href="https://pan.baidu.com/s/1vfVC0RvWAld2lx5PLYEieg?pwd=" target="_blank" rel="noopener noreferrer" class="checksum-code">https://pan.baidu.com/s/1vfVC0RvWAld2lx5PLYEieg?pwd=</a>
             </div>
             <div id="altModalR2Row" class="inset-box hidden">
                 <div class="sku-sub">Cloudflare R2 加速备用直链</div>
@@ -943,15 +1011,21 @@
                 </div>
             </div>
             <div class="ai-chat-body" id="aiChatBody">
-                <div class="chat-bubble">您好，请直接输入故障现象（如进水不开机、0x7B蓝屏、硬盘掉盘）或预算用途；系统会同步生成工单编号。</div>
+                <div class="chat-bubble">您好，这里是本机规则辅助的快速排障诊断，不联网、不上传信息。请描述故障现象（如进水不开机、0x7B蓝屏、硬盘掉盘）或预算用途，系统会在本机生成工单草稿编号，请复制后发微信 / QQ 793360638 获取人工结论。</div>
             </div>
             <div class="form-group">
-                <input type="text" id="aiUserContact" class="form-input" placeholder="您的称呼或电话/微信（选填）">
+                <input type="text" id="aiUserContact" class="form-input" aria-label="您的称呼或电话/微信（选填，仅保存在本机）" placeholder="您的称呼或电话/微信（选填）">
+                <div class="sku-sub local-draft-hint">仅保存在当前浏览器本机草稿，不上传；生成后请复制发微信 / QQ 793360638。</div>
             </div>
             <div class="form-group">
-                <textarea id="aiUserMsg" class="form-textarea" rows="2" placeholder="输入症状或装机需求..."></textarea>
+                <textarea id="aiUserMsg" class="form-textarea" rows="2" aria-label="输入故障症状或装机需求" placeholder="输入症状或装机需求..."></textarea>
             </div>
-            <button type="button" class="btn-primary full-width" id="aiSendBtn">发送并记录诊断工单</button>
+            <button type="button" class="btn-primary full-width" id="aiSendBtn">生成诊断工单草稿</button>
+            <div class="tool-actions">
+                <button type="button" class="btn-compact" id="aiCopyDraftBtn">复制诊断草稿并联系客服</button>
+                <button type="button" class="btn-compact" data-close-modal="aiChatModal">关闭</button>
+            </div>
+            <button type="button" class="alt-link-btn ticket-clear-btn" id="aiClearLocalBtn">清除本机诊断草稿（仅保存在当前浏览器）</button>
         </div>
     </div>
 

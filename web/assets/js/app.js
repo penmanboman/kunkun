@@ -11,8 +11,10 @@
 
     var PAGE_SIZE = 12;
     var siteData = window.ZHILIAN_SITE_DATA || {};
+    var releaseRoot = window.ZHILIAN_RELEASE_DATA || { releases: [], verifyGuide: [], servicePolicy: {}, officialDomains: [] };
     var hwRoot = window.ZHILIAN_HARDWARE_DATA || { updatedAt: "-", disclaimer: "", items: [] };
     var hwItems = hwRoot.items || [];
+    var aiDraftText = "";
 
     var state = {
         cat: "all",
@@ -45,20 +47,21 @@
         showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2800);
     }
 
-    function copyText(text, okMsg) {
+    function copyText(text, okMsg, sourceEl) {
+        var fallbackCopy = function () {
+            var target = sourceEl || document.activeElement;
+            var copied = false;
+            if (target && /^(TEXTAREA|INPUT)$/.test(target.tagName)) {
+                try { target.focus(); target.select(); copied = document.execCommand("copy"); } catch (e) { copied = false; }
+            }
+            showToast(copied ? (okMsg || "已复制到剪贴板") : "浏览器未授予剪贴板权限，请手动全选复制上方文本");
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
                 showToast(okMsg || "已复制到剪贴板");
-            }).catch(function () {
-                var active = document.activeElement;
-                var copied = false;
-                if (active && /^(TEXTAREA|INPUT)$/.test(active.tagName)) {
-                    try { active.select(); copied = document.execCommand("copy"); } catch (e) { copied = false; }
-                }
-                showToast(copied ? (okMsg || "已复制到剪贴板") : "浏览器未授予剪贴板权限，请手动全选复制上方文本");
-            });
+            }).catch(fallbackCopy);
         } else {
-            showToast("当前环境不支持一键复制，请手动复制文本");
+            fallbackCopy();
         }
     }
 
@@ -96,9 +99,10 @@
     /* ==================== 0. 模板原生动效与导航 ==================== */
     function initReveal() {
         var reveals = document.querySelectorAll(".reveal");
-        if (!reveals.length) return;
+        var sections = document.querySelectorAll(".section");
         if (!("IntersectionObserver" in window)) {
             for (var i = 0; i < reveals.length; i++) reveals[i].classList.add("active");
+            for (var k = 0; k < sections.length; k++) sections[k].classList.add("in-view");
             return;
         }
         var observer = new IntersectionObserver(function (entries) {
@@ -110,40 +114,124 @@
             });
         }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
         for (var j = 0; j < reveals.length; j++) observer.observe(reveals[j]);
+        var sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("in-view");
+                    sectionObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.02 });
+        for (var s = 0; s < sections.length; s++) sectionObserver.observe(sections[s]);
     }
 
     function initMotionBudget() {
         var hero = document.querySelector(".hero");
-        if (!hero || !("IntersectionObserver" in window)) return;
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                document.body.classList.toggle("hero-off", !entry.isIntersecting);
-            });
-        }, { threshold: 0 });
-        observer.observe(hero);
+        if (hero && "IntersectionObserver" in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    document.body.classList.toggle("hero-off", !entry.isIntersecting);
+                });
+            }, { threshold: 0 });
+            observer.observe(hero);
+        }
+        /* 页面切到后台时暂停全部循环动画；回到前台恢复，避免离屏空转 */
+        var syncVisibility = function () { document.body.classList.toggle("motion-idle", document.hidden); };
+        document.addEventListener("visibilitychange", syncVisibility);
+        syncVisibility();
+    }
+
+    /* v4.0 hero macro video: poster first, src on idle; pause offscreen/hidden, skip save-data & reduced-motion */
+    function initHeroVideo() {
+        var video = $("heroBgVideo");
+        if (!video) return;
+        var src = video.getAttribute("data-src");
+        if (!src) return;
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        var saveData = !!(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
+        if (reduceMotion || saveData) {
+            video.removeAttribute("data-src");
+            return;
+        }
+        var loaded = false;
+        var inView = true;
+        var loadAndPlay = function () {
+            if (document.hidden || !inView) return;
+            if (!loaded) {
+                loaded = true;
+                video.src = src;
+                video.removeAttribute("data-src");
+            }
+            var p = video.play();
+            if (p && typeof p.catch === "function") p.catch(function () { /* 自动播放受限时保留 poster */ });
+        };
+        var schedule = window.requestIdleCallback
+            ? function (fn) { window.requestIdleCallback(fn, { timeout: 1200 }); }
+            : function (fn) { window.setTimeout(fn, 350); };
+        schedule(loadAndPlay);
+        if ("IntersectionObserver" in window) {
+            var hero = document.querySelector(".hero");
+            if (hero) {
+                new IntersectionObserver(function (entries) {
+                    inView = entries[0].isIntersecting;
+                    if (inView) loadAndPlay(); else video.pause();
+                }, { threshold: 0.01 }).observe(hero);
+            }
+        }
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden) video.pause(); else loadAndPlay();
+        });
     }
 
     function initNavigation() {
         var navbar = document.querySelector(".navbar");
+        var navLinks = $("nav-links");
         if (navbar) {
-            var sync = function () { navbar.classList.toggle("scrolled", window.scrollY > 50); };
-            window.addEventListener("scroll", sync, { passive: true });
+            var spyRaf = 0;
+            var progress = $("scrollProgress");
+            var sync = function () {
+                navbar.classList.toggle("scrolled", window.scrollY > 50);
+                if (progress) {
+                    var scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    var ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+                    progress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+                }
+                if (!navLinks) return;
+                var anchors = navLinks.querySelectorAll(".nav-item");
+                var activeId = "";
+                var probe = window.scrollY + 160;
+                for (var i = 0; i < anchors.length; i++) {
+                    var id = (anchors[i].getAttribute("href") || "").replace(/^#/, "");
+                    var sec = id ? $(id) : null;
+                    if (sec && sec.getBoundingClientRect().top + window.scrollY <= probe) activeId = id;
+                }
+                for (var j = 0; j < anchors.length; j++) {
+                    var on = activeId && anchors[j].getAttribute("href") === "#" + activeId;
+                    anchors[j].classList.toggle("active", !!on);
+                    if (on) anchors[j].setAttribute("aria-current", "location");
+                    else anchors[j].removeAttribute("aria-current");
+                }
+            };
+            window.addEventListener("scroll", function () {
+                if (spyRaf) return;
+                spyRaf = window.requestAnimationFrame(function () { spyRaf = 0; sync(); });
+            }, { passive: true });
+            window.addEventListener("resize", sync, { passive: true });
             sync();
         }
 
         var hamburger = $("mobileMenuBtn");
-        var navLinks = $("nav-links");
         var drawer = $("mobileDrawer");
         function closeMenus() {
-            if (navLinks) navLinks.classList.remove("mobile-open");
             if (hamburger) hamburger.setAttribute("aria-expanded", "false");
             if (drawer) drawer.classList.remove("open");
         }
-        if (hamburger && navLinks) {
+        /* 移动端仅使用独立抽屉导航，杜绝抽屉与下拉菜单双开重叠 */
+        if (hamburger && drawer) {
             hamburger.addEventListener("click", function () {
-                var opened = navLinks.classList.toggle("mobile-open");
+                var opened = drawer.classList.toggle("open");
                 hamburger.setAttribute("aria-expanded", opened ? "true" : "false");
-                if (drawer) drawer.classList.toggle("open", opened);
             });
         }
         if (navLinks) {
@@ -178,7 +266,9 @@
     function openModal(id) {
         var m = $(id);
         if (!m) return null;
-        if (!m.classList.contains("open")) lastFocusedBeforeModal = document.activeElement;
+        /* 任意时刻只允许一个模态框处于打开状态，避免弹窗叠加与焦点陷阱失效 */
+        if (document.querySelector(".modal-overlay.open")) closeAllModals();
+        lastFocusedBeforeModal = document.activeElement;
         m.classList.add("open");
         var first = m.querySelector(FOCUSABLE);
         if (first) first.focus();
@@ -368,8 +458,26 @@
         var start = (state.page - 1) * PAGE_SIZE;
         var pageItems = filtered.slice(start, start + PAGE_SIZE);
 
+        /* 空列自适应：当前页全无新件价时收起散片/盒装列，把宽度让给二手区间与避坑说明 */
+        var hasTray = pageItems.some(function (x) { return Array.isArray(x.trayRange) && x.trayRange.length > 0; });
+        var hasBox = pageItems.some(function (x) { return Array.isArray(x.boxRange) && x.boxRange.length > 0; });
+        var table = $("hwPriceTable");
+        if (table) {
+            var ths = table.querySelectorAll("thead th[data-col]");
+            for (var c = 0; c < ths.length; c++) {
+                var col = ths[c].getAttribute("data-col");
+                ths[c].classList.toggle("col-empty", col === "tray" ? !hasTray : !hasBox);
+            }
+            var activeCols = [];
+            if (hasTray) activeCols.push("tray");
+            if (hasBox) activeCols.push("box");
+            table.setAttribute("data-price-cols", activeCols.join(",") || "none");
+        }
+        var trayCls = "price-cell price-tray" + (hasTray ? "" : " col-empty");
+        var boxCls = "price-cell price-box" + (hasBox ? "" : " col-empty");
+
         if (pageItems.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6">未匹配到符合条件的硬件 SKU，请尝试清空筛选或直接联系客服人工核价（QQ: 793360638）。</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="' + (4 + (hasTray ? 1 : 0) + (hasBox ? 1 : 0)) + '">未匹配到符合条件的硬件 SKU，请尝试清空筛选或直接联系客服人工核价（QQ: 793360638）。</td></tr>';
         } else {
             var rowsHtml = "";
             pageItems.forEach(function (item) {
@@ -377,17 +485,20 @@
                 if (item.socket) compatTag.push(item.socket);
                 if (item.memoryType) compatTag.push(item.memoryType);
                 var subLine = escapeHtml(item.gen) + (compatTag.length ? " · " + escapeHtml(compatTag.join(" / ")) : "");
+                var calibBadge = item.calibrated === true
+                    ? '<span class="calib-badge calib-ok">已校准</span>'
+                    : '<span class="calib-badge calib-ref">参考区间</span>';
                 var btns = '<button type="button" class="btn-compact btn-accent" data-add-cart="' + escapeHtml(item.id) + '">加入配机单</button>';
                 if (item.category === "cpu") {
                     btns += '<button type="button" class="btn-compact" data-match-mb="' + escapeHtml(item.id) + '">筛选兼容主板</button>';
                 }
                 rowsHtml += "<tr>" +
-                    '<td><div class="sku-name">' + escapeHtml(item.name) + '</div><div class="sku-sub">' + subLine + "</div></td>" +
-                    "<td>" + escapeHtml(item.specs) + "</td>" +
-                    '<td class="price-cell price-tray">' + escapeHtml(formatRange(item.trayRange)) + "</td>" +
-                    '<td class="price-cell price-box">' + escapeHtml(formatRange(item.boxRange)) + "</td>" +
-                    '<td class="price-cell price-used">' + escapeHtml(formatRange(item.usedRange)) + "</td>" +
-                    '<td><div class="sku-note">' + escapeHtml(item.note) + '</div><div class="sku-actions">' + btns + "</div></td>" +
+                    '<td><div class="sku-name">' + escapeHtml(item.name) + '</div><div class="sku-sub">' + subLine + " " + calibBadge + "</div></td>" +
+                    '<td data-label="核心规格参数">' + escapeHtml(item.specs) + "</td>" +
+                    '<td class="' + trayCls + '" data-col="tray" data-label="散片/渠道参考">' + escapeHtml(formatRange(item.trayRange)) + "</td>" +
+                    '<td class="' + boxCls + '" data-col="box" data-label="国行盒装参考">' + escapeHtml(formatRange(item.boxRange)) + "</td>" +
+                    '<td class="price-cell price-used" data-label="二手流通区间">' + escapeHtml(formatRange(item.usedRange)) + "</td>" +
+                    '<td data-label="极客避坑与操作"><div class="sku-note">' + escapeHtml(item.note) + '</div><div class="sku-actions">' + btns + "</div></td>" +
                     "</tr>";
             });
             tbody.innerHTML = rowsHtml;
@@ -488,9 +599,14 @@
     }
 
     function initHardwareCatalog() {
+        var calibratedCount = hwItems.filter(function (x) { return x.calibrated === true; }).length;
+        var refCount = Math.max(0, hwItems.length - calibratedCount);
         if ($("baselineDate")) $("baselineDate").textContent = hwRoot.updatedAt || "待校准";
         if ($("catalogUpdatedAt")) {
             $("catalogUpdatedAt").textContent = "行情基准更新时间：" + (hwRoot.updatedAt || "待校准") + " | 共有 " + hwItems.length + " 个跨代核心 SKU";
+        }
+        if ($("calibrationStats")) {
+            $("calibrationStats").textContent = "共 " + hwItems.length + " 项 · " + calibratedCount + " 项已校准 · " + refCount + " 项为参考区间";
         }
         if ($("catalogDisclaimer")) $("catalogDisclaimer").textContent = hwRoot.disclaimer || "";
 
@@ -626,7 +742,7 @@
         } else {
             advice = "整机均衡实用；如需精确评估二手成色或置换折抵，建议粘贴 PureDriver 验机单或加微信核价。";
         }
-        $("calcAdviceText").textContent = advice;
+        $("calcAdviceText").textContent = advice + " 以上为二手流通参考区间，以门店当日实盘与当面验机结论为准。";
     }
 
     function renderCompatDiag() {
@@ -704,8 +820,9 @@
                     lines.push("单库智能估价匹配（读取自 window.ZHILIAN_HARDWARE_DATA）：");
                     res.matchedNotes.forEach(function (n) { lines.push("  * " + n); });
                     lines.push("  => 识别硬件二手参考合计：¥" + res.estLow + " ~ ¥" + res.estHigh);
+                    lines.push("  => 参考区间，以门店当日实盘与当面验机结论为准（先检测后报价）。");
                 } else {
-                    lines.push("提示：未在核心常用表中自动命中完整价格，可导入工单由工程师人工估价。");
+                    lines.push("提示：未在核心常用表中自动命中完整价格，可导入工单由工程师人工估价（以门店当日实盘为准）。");
                 }
                 if (res.warnings.length > 0) lines.push("健康预警：" + res.warnings.join(" | "));
                 outBox.textContent = lines.join("\n");
@@ -933,6 +1050,78 @@
         });
     }
 
+    /* ==================== 5b. 发行档案、验真指引与门店履约（单一真源） ==================== */
+    function initReleaseArchiveAndPolicy() {
+        var releases = releaseRoot.releases || [];
+        var tbody = $("releaseLogBody");
+        if (tbody && releases.length) {
+            tbody.innerHTML = releases.map(function (r) {
+                var shortSha = escapeHtml(r.sha256.slice(0, 16)) + "…";
+                return "<tr>" +
+                    '<td data-label="发行文件 / 版本"><div class="sku-name">' + escapeHtml(r.label) + '</div><div class="sku-sub mono">' + escapeHtml(r.file) + " · " + escapeHtml(r.version) + "</div></td>" +
+                    '<td class="price-cell mono" data-label="构建日期">' + escapeHtml(r.date) + "</td>" +
+                    '<td class="price-cell mono" data-label="真实大小">' + escapeHtml(r.sizeText) + "</td>" +
+                    '<td data-label="更新要点"><div class="sku-note">' + escapeHtml(r.highlights) + "</div></td>" +
+                    '<td data-label="官方 SHA-256（点击复制）"><button type="button" class="copy-sha-btn" data-copy-sha-file="' + escapeHtml(r.file) + '" title="点击复制完整 SHA-256 指纹">' + shortSha + "</button></td>" +
+                    "</tr>";
+            }).join("");
+            tbody.addEventListener("click", function (e) {
+                var btn = e.target.closest("[data-copy-sha-file]");
+                if (!btn) return;
+                var name = btn.getAttribute("data-copy-sha-file");
+                var hit = releases.find(function (x) { return x.file === name; });
+                if (hit) copyText(hit.sha256, "已复制 " + name + " 的官方 SHA-256 指纹");
+            });
+        }
+
+        var shaSelect = $("shaExpectedSelect");
+        if (shaSelect && releases.length) {
+            releases.forEach(function (r) {
+                if (r.file === "PureDriver_v1.0_x64.zip") return;
+                var opt = document.createElement("option");
+                opt.value = r.sha256;
+                opt.textContent = r.file + "（" + r.sizeText.split(" ")[0] + "）";
+                shaSelect.appendChild(opt);
+            });
+            var none = document.createElement("option");
+            none.value = "";
+            none.textContent = "仅计算本地文件 SHA-256（不自动比对）";
+            shaSelect.appendChild(none);
+        }
+
+        if ($("officialDomainList") && (releaseRoot.officialDomains || []).length) {
+            $("officialDomainList").textContent = releaseRoot.officialDomains.map(function (d) {
+                return d.host + "（" + d.role + "）";
+            }).join(" · ");
+        }
+
+        var guide = $("verifyGuideList");
+        if (guide && (releaseRoot.verifyGuide || []).length) {
+            guide.innerHTML = releaseRoot.verifyGuide.map(function (g) {
+                return '<div class="diag-card"><div class="diag-head"><strong>' + escapeHtml(g.step + " · " + g.title) +
+                    '</strong><span class="badge-tag badge-ok">VERIFY</span></div><p>' + escapeHtml(g.desc) + "</p></div>";
+            }).join("");
+        }
+
+        var policy = releaseRoot.servicePolicy || {};
+        if ($("servicePriceNotice") && policy.priceNotice) {
+            $("servicePriceNotice").textContent = policy.priceNotice;
+        }
+        var flowGrid = $("serviceFlowGrid");
+        if (flowGrid && (policy.flow || []).length) {
+            flowGrid.innerHTML = policy.flow.map(function (f) {
+                return '<div class="diag-card"><div class="diag-head"><strong>' + escapeHtml(f.step + " · " + f.title) +
+                    '</strong><span class="badge-tag">SOP</span></div><p>' + escapeHtml(f.desc) + "</p></div>";
+            }).join("");
+        }
+        var slotsBox = $("serviceSlotsBox");
+        if (slotsBox && (policy.slots || []).length) {
+            slotsBox.innerHTML = policy.slots.map(function (s) {
+                return '<div class="slot-item"><span>' + escapeHtml(s.label) + '</span><strong>' + escapeHtml(s.value) + "</strong></div>";
+            }).join("");
+        }
+    }
+
     /* ==================== 6. 工单提交与排障终端（纯本地 · 零假成功） ==================== */
     function saveTicketLocal(ticket) {
         var arr = [];
@@ -955,6 +1144,10 @@
     }
 
     function initFormsAndModals() {
+        /* 纯静态站点无后端：阻止回车触发 form 默认 GET 提交，避免把联系方式写进 URL 与浏览历史 */
+        var ticketForm = $("ticket-form");
+        if (ticketForm) ticketForm.addEventListener("submit", function (e) { e.preventDefault(); });
+
         var overlays = document.querySelectorAll(".modal-overlay");
         for (var i = 0; i < overlays.length; i++) {
             overlays[i].addEventListener("click", function (e) {
@@ -982,34 +1175,50 @@
 
                 var t = makeTicket(contact, service, desc || "未补充详情");
                 saveTicketLocal(t);
-                var plain = "【工单编号 " + t.ticketNo + "】\n称呼/联系：" + t.contact + "\n服务：" + t.service + "\n详情：" + t.demand;
+                var plain = "【智链门店工单草稿 #" + t.ticketNo + "】\n" +
+                    "生成时间：" + t.time + "\n" +
+                    "称呼/联系：" + t.contact + "\n" +
+                    "服务：" + t.service + "\n" +
+                    "详情：" + t.demand + "\n" +
+                    "门店直连：微信/电话 136 6688 9707 ｜ QQ 793360638（09:00-21:00）";
                 fbBox.classList.remove("hidden");
-                fbBox.innerHTML = "<strong>工单草稿 #" + escapeHtml(t.ticketNo) + " 已在本机生成。</strong>" +
-                    "本站不向第三方外发您的隐私信息，请点击下方按钮一键复制工单内容，直接发往 QQ（793360638）或微信/电话 136 6688 9707，确保消息绝不漏单。" +
-                    '<textarea id="ticketPlainText" class="form-textarea ticket-plain" rows="5" readonly aria-label="本机生成的工单内容">' + escapeHtml(plain) + '</textarea>' +
-                    '<div class="fallback-actions"><button type="button" class="btn-primary btn-compact" id="copyTicketFallbackBtn">复制工单并发给客服</button></div>';
+                fbBox.innerHTML = "<strong>本机草稿 #" + escapeHtml(t.ticketNo) + " 已生成（未自动发送给门店）。</strong>" +
+                    "本站为纯静态页面，不上传您的联系信息；请点击下方按钮复制草稿，直接发微信 / QQ 或致电 136 6688 9707，确保消息真实触达门店。" +
+                    '<textarea id="ticketPlainText" class="form-textarea ticket-plain" rows="6" readonly aria-label="本机生成的工单草稿">' + escapeHtml(plain) + '</textarea>' +
+                    '<div class="fallback-actions"><button type="button" class="btn-primary btn-compact" id="copyTicketFallbackBtn">复制草稿并打开微信核价</button>' +
+                    '<a href="tel:13666889707" class="btn-compact">直拨门店电话</a></div>';
                 $("copyTicketFallbackBtn").addEventListener("click", function () {
-                    var ta = $("ticketPlainText");
-                    if (ta) { ta.focus(); ta.select(); }
-                    copyText(plain, "已复制工单内容，粘贴发给 QQ 793360638 或微信 136 6688 9707");
+                    copyText(plain, "已复制工单草稿，请粘贴发往微信或 QQ 793360638", $("ticketPlainText"));
                     openQuoteModal(plain);
                 });
-                showToast("工单已生成，请一键复制直发客服");
+                showToast("已生成本机草稿，请复制并直发门店客服");
             });
         }
 
-        var clearTicketsBtn = $("clearLocalTicketsBtn");
-        if (clearTicketsBtn) {
-            clearTicketsBtn.addEventListener("click", function () {
-                try {
-                    var n = JSON.parse(localStorage.getItem("zhilian_tickets") || "[]").length;
-                    localStorage.removeItem("zhilian_tickets");
-                    showToast("已清除本机 " + n + " 条工单记录（不影响当前页面内容）");
-                } catch (e) {
-                    showToast("本机暂无可清除的工单记录");
-                }
+        var bookingWechatBtn = $("bookingWechatBtn");
+        if (bookingWechatBtn) {
+            bookingWechatBtn.addEventListener("click", function () { openModal("wechatModal"); });
+        }
+        var bookingQqBtn = $("bookingQqBtn");
+        if (bookingQqBtn) {
+            bookingQqBtn.addEventListener("click", function () {
+                copyText("793360638", "已复制 QQ 号 793360638，请粘贴添加技术总监");
             });
         }
+
+        var clearLocalDrafts = function () {
+            try {
+                var n = JSON.parse(localStorage.getItem("zhilian_tickets") || "[]").length;
+                localStorage.removeItem("zhilian_tickets");
+                showToast("已清除本机 " + n + " 条工单记录（不影响当前页面内容）");
+            } catch (e) {
+                showToast("本机暂无可清除的工单记录");
+            }
+        };
+        var clearTicketsBtn = $("clearLocalTicketsBtn");
+        if (clearTicketsBtn) clearTicketsBtn.addEventListener("click", clearLocalDrafts);
+        var aiClearLocalBtn = $("aiClearLocalBtn");
+        if (aiClearLocalBtn) aiClearLocalBtn.addEventListener("click", clearLocalDrafts);
 
         var aiModal = $("aiChatModal");
         var openAiBtn = $("openAiModalBtn");
@@ -1027,9 +1236,10 @@
                 aiBody.textContent = "";
                 var welcome = document.createElement("div");
                 welcome.className = "chat-bubble";
-                welcome.textContent = "您好，请直接输入故障现象（如进水不开机、0x7B蓝屏、硬盘掉盘）或预算用途；系统会同步生成工单编号。";
+                welcome.textContent = "您好，这里是本机规则辅助的快速排障诊断，不联网、不上传信息。请描述故障现象或预算用途，系统会在本机生成工单草稿编号，请复制后发微信 / QQ 793360638 获取人工结论。";
                 aiBody.appendChild(welcome);
-                showToast("对话记录已清空（本机历史工单不受影响）");
+                aiDraftText = "";
+                showToast("对话记录已清空（本机历史草稿不受影响）");
             });
         }
 
@@ -1049,18 +1259,21 @@
 
                 var t = makeTicket((contactEl.value || "").trim() || "匿名访客", "快速排障诊断终端", demand);
                 saveTicketLocal(t);
+                aiDraftText = "【智链诊断工单草稿 #" + t.ticketNo + "】\n" +
+                    "生成时间：" + t.time + "\n称呼：" + t.contact + "\n诉求：" + t.service + "\n症状/需求：" + t.demand + "\n" +
+                    "门店直连：微信/电话 136 6688 9707 ｜ QQ 793360638";
                 msgEl.value = "";
 
                 var d = demand.toLowerCase();
-                var reply = "已记录工单 #" + t.ticketNo + "。";
+                var reply = "已在本机生成诊断工单草稿 #" + t.ticketNo + "（未自动发送）。";
                 if (d.indexOf("进水") > -1 || d.indexOf("不开机") > -1 || d.indexOf("短路") > -1) {
                     reply += " 硬件急救建议：立即断电拔电池切勿反复强启，优先排查待机 3.3V/5V 及核芯供电对地阻值，可预约浙江台州实体实验室检测。";
                 } else if (d.indexOf("蓝屏") > -1 || d.indexOf("vmd") > -1 || d.indexOf("系统") > -1) {
                     reply += " 系统排障建议：0x7B 多为缺少 Intel VMD/NVMe 驱动，可使用本站智链 Win11 PE 部署纯净版系统并用 PureDriver 补全 WHQL 驱动。";
                 } else {
-                    reply += " 建议在下方硬件行情筛选兼容板U并加入配置单，或直接复制发给微信/QQ 793360638 核算当日实价。";
+                    reply += " 建议在下方硬件行情筛选兼容板U并加入配置单，或复制草稿发给微信/QQ 793360638 核算当日实价。";
                 }
-                reply += " [工单仅保存在本机，请加微信/QQ 793360638 确保直达]";
+                reply += " 请点击下方『复制诊断草稿并联系客服』确保真实触达门店。";
 
                 var bDiv = document.createElement("div");
                 bDiv.className = "chat-bubble";
@@ -1074,14 +1287,25 @@
                 body.scrollTop = body.scrollHeight;
             });
         }
+
+        var aiCopyDraftBtn = $("aiCopyDraftBtn");
+        if (aiCopyDraftBtn) {
+            aiCopyDraftBtn.addEventListener("click", function () {
+                if (!aiDraftText) { showToast("请先在上方输入症状或装机需求生成草稿"); return; }
+                openQuoteModal(aiDraftText);
+                copyText(aiDraftText, "已复制诊断工单草稿，请粘贴发往微信或 QQ 793360638", $("quotePayloadText"));
+            });
+        }
     }
 
     document.addEventListener("DOMContentLoaded", function () {
         initReveal();
         initMotionBudget();
+        initHeroVideo();
         initModalFocusTrap();
         initNavigation();
         initDownloads();
+        initReleaseArchiveAndPolicy();
         initHardwareCatalog();
         initHwSubTabsAndTools();
         initCheatsheet();
