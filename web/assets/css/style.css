@@ -274,7 +274,9 @@ body.hero-off .hero-motion-layer::after { animation-play-state: paused; }
         linear-gradient(90deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.62) 45%, rgba(5,5,5,.34) 100%),
         linear-gradient(180deg, rgba(5,5,5,.42) 0%, transparent 28%, rgba(5,5,5,.84) 100%);
 }
-.hero > .container, .hero > .scroll-indicator { position: relative; z-index: 2; }
+/* Keep scroll-indicator absolute: a more specific relative rule turns it into a flex child off-screen */
+.hero > .container { position: relative; z-index: 2; }
+.hero > .scroll-indicator { z-index: 2; }
 .hero-container { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; z-index: 2; gap: 50px; }
 .status-indicator { font-size: var(--fs-caption); color: var(--primary); margin-bottom: 25px; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(204, 255, 0, 0.3); padding: 6px 13px; display: inline-flex; border-radius: 20px; }
 .blink-dot { width: 6px; height: 6px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 8px var(--primary); animation: blink 2s infinite; flex-shrink: 0; }
@@ -315,7 +317,8 @@ body.hero-off .radar-scan::after { animation-play-state: paused; }
     background: linear-gradient(90deg, rgba(0,240,255,0.52) 0%, rgba(0,240,255,0.18) 55%, transparent 100%);
     box-shadow: inset 0 2px 0 rgba(0,240,255,0.95), 0 0 18px rgba(0,240,255,0.35);
     animation: radarSpin 3.2s infinite linear;
-    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    /* True quarter-disk sector centered at bottom-left circle center; no triangle spike outside the ring */
+    border-radius: 0 100% 0 0;
 }
 body.hero-off .radar-beam,
 body.hero-off .target-point,
@@ -570,6 +573,8 @@ html.js-ready .reveal.active { opacity: 1; transform: translateY(0); }
     .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
     .meta-data-row { justify-content: center; }
     .mission-layout { grid-template-columns: 1fr; gap: 40px; }
+    /* Stacked Hero is already taller than viewport: hide bottom scroll cue to avoid overlapping the radar */
+    .scroll-indicator { display: none; }
 }
 @media (max-width: 1034px){
     .hero { height: auto; padding-bottom: 100px; }
@@ -884,14 +889,37 @@ select option { background: #0d0d0d; color: #eee; }
     .terminal-body { padding: 24px; gap: 24px; }
     .radar-scan { width: 290px; height: 290px; }
     .float-pop { display: none; }
+    /* Mobile dock: full-width bottom bar with clear boundary instead of a half-width floating box */
     .float-bar {
-        right: 0; top: auto; bottom: 0; transform: none;
-        flex-direction: row; border-radius: 10px 0 0 0; padding: 2px; opacity: 0.95;
+        left: 0; right: 0; top: auto; bottom: 0; transform: none;
+        width: 100%; height: calc(54px + env(safe-area-inset-bottom, 0px));
+        flex-direction: row; justify-content: space-around;
+        border-radius: 0; border-width: 1px 0 0; border-color: #22304a;
+        background: #0b1220; padding: 2px 6px calc(2px + env(safe-area-inset-bottom, 0px));
+        opacity: 1; box-shadow: 0 -8px 24px rgba(0,0,0,0.55);
     }
-    .float-btn { width: 52px; min-height: 46px; gap: 2px; font-size: var(--fs-micro); white-space: nowrap; letter-spacing: 0; }
+    .float-item { flex: 1 1 0; min-width: 0; }
+    .float-btn { width: 100%; min-height: 48px; gap: 2px; font-size: var(--fs-micro); white-space: nowrap; letter-spacing: 0; }
+    /* Mobile release cards: convert table to block so long SHA strings cannot overflow */
+    .release-table { display: block; width: 100%; table-layout: fixed; }
+    .release-table tbody td { overflow-wrap: anywhere; }
+    .release-table .price-cell { white-space: normal; }
+}
+@media (max-width: 480px) {
+    .search-wrap { min-width: 0; flex: 1 1 100%; }
+    .featured-grid, .featured-main, .featured-side { min-width: 0; }
+    .read-link, .copy-sha-btn, .sha-line code { overflow-wrap: anywhere; max-width: 100%; }
+    .build-cart-foot .btn-primary { white-space: normal; width: 100%; }
+    .hero-btns .btn-primary { white-space: normal; max-width: 100%; }
+    .btn-text { white-space: normal; }
 }
 @media (max-width: 425px) {
     .radar-scan { width: 240px; height: 240px; }
+    h1, h2, h3 { text-wrap: balance; }
+}
+@media (max-width: 360px) {
+    /* Keep the final Chinese heading line from stranding a single orphan character on 320px */
+    h1 { font-size: 1.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     /* v4.4: reduced motion means no fast sweeps / blinking / displacement, NOT a dead Hero */
