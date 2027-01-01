@@ -4,7 +4,20 @@
  * ========================================================================== */
 window.ZHILIAN_SITE_DATA = {
     R2_BASE_URL: "https://dl.mir.wang/",
-    BAIDU_PAN_URL: "https://pan.baidu.com/s/1vfVC0RvWAld2lx5PLYEieg?pwd=",
+    BAIDU_PAN_URL: "https://pan.baidu.com/s/1CwPr4PzPYbVhdHefcFYi0Q?pwd=8888",
+    BAIDU_PAN_LINKS: {
+        "01_PE系统": "https://pan.baidu.com/s/1CwPr4PzPYbVhdHefcFYi0Q?pwd=8888",
+        "02_装机软件": "https://pan.baidu.com/s/1QaIt2rCKjvEwK3ky3JFAvA?pwd=8888",
+        "03_驱动工具": "https://pan.baidu.com/s/1XsbhlDknf9EhiZfhCnj6OQ?pwd=8888"
+    },
+    BAIDU_PAN_FILE_MAP: {
+        "01_KunKun_Win11_PE_x64.iso": "01_PE系统",
+        "02_KunKun_Win10_PE_Mini.iso": "01_PE系统",
+        "03_MAXDOS_经典多功能维护工具箱.img": "01_PE系统",
+        "坤坤软件.exe": "02_装机软件",
+        "KunKunSupport.exe": "02_装机软件",
+        "PureDriver_v1.0_x64.zip": "03_驱动工具"
+    },
     R2_ASSET_READY: {
         "PureDriver_v1.0_x64.zip": true,
         "01_KunKun_Win11_PE_x64.iso": true,
@@ -47,15 +60,15 @@ window.ZHILIAN_SITE_DATA = {
         },
         "Win11_24H2_Pro_Zhilian_Clean_v4.wim": {
             title: "Windows 11 24H2 极客旗舰纯净版 (6.2 GB)",
-            desc: "大型系统镜像统一通过百度网盘通道分发；如需离线驱动整包或提取协助，请联系微信或 QQ：793360638。"
+            desc: "大型系统镜像暂未开放公开网盘分发，按机型由门店定向提供；如需获取或离线驱动整包，请联系微信 136 6688 9707 或 QQ：793360638。"
         },
         "Win10_22H2_Gaming_Zhilian_Clean_v3.wim": {
             title: "Windows 10 22H2 极客电竞办公版 (5.1 GB)",
-            desc: "大型系统封装镜像统一通过百度网盘通道分发；如需协助请联系微信或 QQ：793360638。"
+            desc: "大型系统封装镜像暂未开放公开网盘分发，按机型由门店定向提供；如需协助请联系微信 136 6688 9707 或 QQ：793360638。"
         },
         "Win7_SP1_NVMe_USB3_Zhilian_v2.esd": {
             title: "Windows 7 SP1 NVMe/USB3 怀旧兼容版 (3.8 GB)",
-            desc: "大型系统封装镜像统一通过百度网盘通道分发；如需协助请联系微信或 QQ：793360638。"
+            desc: "大型系统封装镜像暂未开放公开网盘分发，按机型由门店定向提供；如需协助请联系微信 136 6688 9707 或 QQ：793360638。"
         }
     },
     CHEATSHEET: [

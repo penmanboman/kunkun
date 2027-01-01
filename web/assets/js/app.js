@@ -335,10 +335,18 @@
         });
     }
 
+    function getPanUrl(filename, category) {
+        var links = siteData.BAIDU_PAN_LINKS || {};
+        var map = siteData.BAIDU_PAN_FILE_MAP || {};
+        var cat = category || (filename && map[filename]);
+        return (cat && links[cat]) || siteData.BAIDU_PAN_URL || "https://pan.baidu.com/s/1CwPr4PzPYbVhdHefcFYi0Q?pwd=8888";
+    }
+
     function openAltChannelModal(filename) {
         var modal = $("altChannelModal");
         if (!modal) return;
-        var panUrl = siteData.BAIDU_PAN_URL || "https://pan.baidu.com/s/1vfVC0RvWAld2lx5PLYEieg?pwd=";
+        var fileMap = siteData.BAIDU_PAN_FILE_MAP || {};
+        var panUrl = fileMap[filename] ? getPanUrl(filename) : "";
         var base = siteData.R2_BASE_URL || "https://dl.mir.wang/";
         var readyMap = siteData.R2_ASSET_READY || {};
         var notes = (siteData.DOWNLOAD_NOTES && siteData.DOWNLOAD_NOTES[filename]) || {};
@@ -346,15 +354,26 @@
         var r2Url = base + encodeURIComponent(filename);
 
         $("altModalTitle").textContent = notes.title || filename;
-        $("altModalDesc").textContent = (notes.desc || "请通过百度网盘统一下载通道获取资源，或联系门店客服协助。") +
-            " 若分享设有提取码或需离线整包，请加 QQ 793360638 / 微信 136 6688 9707 获取。";
-        $("altModalPanLink").setAttribute("href", panUrl);
-        $("altModalPanLink").textContent = panUrl;
+        var panRow = $("altModalPanRow");
+        var copyUrlBtn = $("altModalCopyUrlBtn");
+        if (panUrl) {
+            $("altModalDesc").textContent = (notes.desc || "请通过对应分类的百度网盘通道获取资源。") +
+                " 提取码 8888；若链接失效或需离线整包，请加 QQ 793360638 / 微信 136 6688 9707 获取。";
+            panRow.classList.remove("hidden");
+            $("altModalPanLink").setAttribute("href", panUrl);
+            $("altModalPanLink").textContent = panUrl;
+            copyUrlBtn.dataset.copyValue = panUrl;
+            copyUrlBtn.classList.remove("hidden");
+        } else {
+            $("altModalDesc").textContent = (notes.desc || "该资源暂未开放公开网盘下载。") +
+                " 请联系门店工程师按机型定向获取：QQ 793360638 / 微信 136 6688 9707。";
+            panRow.classList.add("hidden");
+            delete copyUrlBtn.dataset.copyValue;
+            copyUrlBtn.classList.add("hidden");
+        }
 
         var r2Row = $("altModalR2Row");
         var r2Link = $("altModalR2Link");
-        var copyUrlBtn = $("altModalCopyUrlBtn");
-        copyUrlBtn.dataset.copyValue = panUrl;
         if (hasR2) {
             r2Row.classList.remove("hidden");
             r2Link.setAttribute("href", r2Url);
@@ -376,17 +395,21 @@
     }
 
     function initDownloads() {
-        var panUrl = siteData.BAIDU_PAN_URL || "https://pan.baidu.com/s/1vfVC0RvWAld2lx5PLYEieg?pwd=";
+        var defaultPanUrl = getPanUrl(null, "01_PE系统");
         var primaryLinks = document.querySelectorAll("[data-r2-file]");
         for (var i = 0; i < primaryLinks.length; i++) {
             var el = primaryLinks[i];
-            el.setAttribute("href", panUrl);
+            el.setAttribute("href", getPanUrl(el.getAttribute("data-r2-file"), el.getAttribute("data-pan-cat")));
             el.setAttribute("target", "_blank");
             el.setAttribute("rel", "noopener noreferrer");
             el.removeAttribute("download");
         }
-        $("altModalPanLink").setAttribute("href", panUrl);
-        $("altModalPanLink").textContent = panUrl;
+        var catLinks = document.querySelectorAll("a[data-pan-cat]");
+        for (var c = 0; c < catLinks.length; c++) {
+            catLinks[c].setAttribute("href", getPanUrl(null, catLinks[c].getAttribute("data-pan-cat")));
+        }
+        $("altModalPanLink").setAttribute("href", defaultPanUrl);
+        $("altModalPanLink").textContent = defaultPanUrl;
 
         var altBtns = document.querySelectorAll("[data-alt-download]");
         for (var j = 0; j < altBtns.length; j++) {
@@ -408,7 +431,7 @@
         var copyUrlBtn = $("altModalCopyUrlBtn");
         if (copyUrlBtn) {
             copyUrlBtn.addEventListener("click", function () {
-                copyText(copyUrlBtn.dataset.copyValue || panUrl, "已复制百度网盘下载链接");
+                copyText(copyUrlBtn.dataset.copyValue || defaultPanUrl, "已复制对应分类的百度网盘下载链接");
             });
         }
     }
